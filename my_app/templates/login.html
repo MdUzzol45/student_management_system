@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Academic Departments | Ideal High School</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet"href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+    <div class="topbar py-2">
+        <div class="container d-flex flex-wrap justify-content-center justify-content-md-end gap-3 gap-md-4">
+            <a href="mailto:school@gmail.com"><i class="bi bi-envelope me-2"></i>school@gmail.com</a><a
+                href="tel:+8801565642426"><i class="bi bi-telephone me-2"></i>+8801565642426</a><a href="login.html"><i
+                    class="bi bi-box-arrow-in-right me-1"></i>Login</a><a href="register.html"><i
+                    class="bi bi-person-plus me-1"></i>Register</a>
+        </div>
+    </div>
+    <nav class="navbar navbar-expand-lg main-nav sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html"><span class="brand-mark"><i
+                        class="bi bi-mortarboard-fill"></i></span><span>Ideal <span class="text-info">High
+                        School</span></span></a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false"
+                aria-label="Toggle navigation"><i class="bi bi-list text-white fs-2"></i></button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="teacher.html">Teacher</a></li>
+                    <li class="nav-item"><a class="nav-link" href="student.html">Student</a></li>
+                    <li class="nav-item"><a class="nav-link" href="result.html">Result</a></li>
+                    <li class="nav-item"><a class="nav-link" href="academic.html">Academic</a></li>
+                    <li class="nav-item ms-lg-2"><a
+                            class="btn btn-info text-dark fw-bold rounded-pill px-4 mt-2 mt-lg-0"
+                            href="login.html">Portal Login <i class="bi bi-arrow-up-right ms-1"></i></a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- header end -->
+     
+
+<!-- Login Section Start -->
+<section class="py-5 my-4">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-5 col-md-7">
+                
+                <!-- Login Card Wrapper -->
+                <div class="card border-0 shadow-lg rounded-4 overflow-hidden bg-white">
+                    
+                    <!-- Card Header with Gradient Background -->
+                    <div class="card-header bg-gradient bg-dark text-white text-center py-4 border-bottom border-info border-3">
+                        <div class="mb-2">
+                            <span class="d-inline-flex align-items-center justify-content-center bg-info bg-opacity-15 text-info rounded-circle shadow-sm" style="width: 60px; height: 60px;">
+                                <i class="bi bi-shield-lock-fill fs-3"></i>
+                            </span>
+                        </div>
+                        <h3 class="fw-bold mb-1">Welcome Back</h3>
+                        <p class="text-white-50 small mb-0">Sign in to your school portal account</p>
+                    </div>
+
+                    <!-- Card Body / Form -->
+                    <div class="card-body p-4 p-md-5">
+                        <form onsubmit="alert('Login Successfully'); return false;">
+                            
+                            <!-- Email Input -->
+                            <div class="mb-3">
+                                <label for="userEmail" class="form-label fw-semibold small text-secondary">Email address</label>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-envelope"></i></span>
+                                    <input type="email" class="form-control border-start-0 ps-0 shadow-none bg-light" id="userEmail" placeholder="name@school.edu.bd" required>
+                                </div>
+                            </div>
+
+                            <!-- Password Input -->
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <label for="userPassword" class="form-label fw-semibold small text-secondary mb-1">Password</label>
+                                    <a href="#" class="text-decoration-none small text-info fw-medium">Forgot password?</a>
+                                </div>
+                                <div class="input-group">
+                                    <span class="input-group-text bg-light border-end-0 text-muted"><i class="bi bi-key"></i></span>
+                                    <input type="password" class="form-control border-start-0 ps-0 shadow-none bg-light" id="userPassword" placeholder="Enter your password" required>
+                                </div>
+                            </div>
+
+                            <!-- Remember Me Checkbox -->
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <div class="form-check">
+                                    <input class="form-check-input shadow-none" type="checkbox" id="rememberMe">
+                                    <label class="form-check-label small text-muted" for="rememberMe">
+                                        Remember me
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <button type="submit" class="btn btn-info text-dark fw-bold w-100 py-2 rounded-pill shadow-sm">
+                                <i class="bi bi-box-arrow-in-right me-1"></i> Login Now
+                            </button>
+                        </form>
+
+                        <!-- Register Redirect Link -->
+                        <div class="text-center mt-4 pt-3 border-top">
+                            <p class="small text-muted mb-0">
+                                Don't have an account? <a href="register.html" class="text-info fw-bold text-decoration-none">Register Here</a>
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Login Section End -->
+
+
+    <!-- Footer Section Start -->
+
+    <footer class="footer pt-5 pb-3">
+        <div class="container">
+
+            <div class="row g-4 pb-4">
+
+                <!-- School Info -->
+                <div class="col-12 col-md-6 col-lg-3 col-6 text-center">
+                    <h5>
+                        <i class="fa-solid fa-graduation-cap me-2"></i>
+                        Green Valley School
+                    </h5>
+
+                    <p class="small mt-3">
+                        Established in 1985, Green Valley School is dedicated
+                        to nurturing knowledge, integrity, creativity,
+                        and responsible leadership.
+                    </p>
+
+                    <div class="footer-social d-flex gap-2 mt-3 col-6 mx-auto ">
+                        <a href="#" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f "></i>
+                        </a>
+                        <a href="#" aria-label="YouTube">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                        <a href="#" aria-label="LinkedIn">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Academic Resources -->
+                <div class="col-12 col-sm-6 col-lg-3 text-center">
+                    <h5>Academic Resources</h5>
+
+                    <ul class="list-unstyled small mt-3">
+                        <li><a href="#"><i class="fa-solid fa-angle-right me-2"></i>Notice Board</a></li>
+                        <li><a href="#"><i class="fa-solid fa-angle-right me-2"></i>Academic Calendar</a></li>
+                        <li><a href="#"><i class="fa-solid fa-angle-right me-2"></i>Online Admission</a></li>
+                        <li><a href="result.html"><i class="fa-solid fa-angle-right me-2"></i>Examination Results</a>
+                        </li>
+                        <li><a href="#"><i class="fa-solid fa-angle-right me-2"></i>Class Routine & Syllabus</a></li>
+                    </ul>
+                </div>
+
+                <!-- Quick Portals -->
+                <div class="col-12 col-sm-6 col-lg-3 col-6 text-center">
+                    <h5>Quick Portals</h5>
+
+                    <ul class="list-unstyled small mt-3">
+                        <li><a href="#"><i class="fa-solid fa-user-graduate me-2"></i>Student Portal</a></li>
+                        <li><a href="#"><i class="fa-solid fa-chalkboard-user me-2"></i>Teacher Portal</a></li>
+                        <li><a href="#"><i class="fa-solid fa-users me-2"></i>Parent Portal</a></li>
+                    </ul>
+
+                    <h6 class="text-white fw-bold mt-4">Office Hours</h6>
+                    <p class="small mb-1">Sunday – Thursday: 8:00 AM – 3:00 PM</p>
+                    <p class="small mb-0 office-closed">Closed Friday & Saturday</p>
+                </div>
+                <!-- Column 4 -->
+                <div class="col-12 col-sm-6 col-lg-3 text-center">
+                    <h5>Get in Touch</h5>
+
+                    <ul class="list-unstyled small mt-3">
+                        <li class="d-flex justify-content-center gap-3 mb-3">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Dhanmondi 27, Dhaka</span>
+                        </li>
+
+                        <li class="d-flex justify-content-center gap-3 mb-3">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>+880 1700-000000</span>
+                        </li>
+
+                        <li class="d-flex justify-content-center gap-3 mb-3">
+                            <i class="fa-regular fa-envelope"></i>
+                            <span>info@school.edu.bd</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom pt-3">
+
+                <div class="row align-items-center gy-3">
+
+                    <div class="col-12 col-md-6 text-center text-md-start">
+                        <small>
+                            © 2026 Green Valley School. All rights reserved.
+                        </small>
+                    </div>
+
+                    <div class="col-12 col-md-6 text-center text-md-end small">
+                        <a href="#" class="me-3">Privacy Policy</a>
+                        <a href="#" class="me-3">Terms of Service</a>
+                        <a href="#">Sitemap</a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Footer Section End -->
+
+    
+    <script src="./js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

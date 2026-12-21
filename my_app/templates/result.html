@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Academic Departments | Ideal High School</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+    <div class="topbar py-2">
+        <div class="container d-flex flex-wrap justify-content-center justify-content-md-end gap-3 gap-md-4">
+            <a href="mailto:school@gmail.com"><i class="bi bi-envelope me-2"></i>school@gmail.com</a><a
+                href="tel:+8801565642426"><i class="bi bi-telephone me-2"></i>+8801565642426</a><a href="login.html"><i
+                    class="bi bi-box-arrow-in-right me-1"></i>Login</a><a href="register.html"><i
+                    class="bi bi-person-plus me-1"></i>Register</a>
+        </div>
+    </div>
+    <nav class="navbar navbar-expand-lg main-nav sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html"><span class="brand-mark"><i
+                        class="bi bi-mortarboard-fill"></i></span><span>Ideal <span class="text-info">High
+                        School</span></span></a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false"
+                aria-label="Toggle navigation"><i class="bi bi-list text-white fs-2"></i></button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="teacher.html">Teacher</a></li>
+                    <li class="nav-item"><a class="nav-link" href="student.html">Student</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="result.html">Result</a></li>
+                    <li class="nav-item"><a class="nav-link " href="academic.html">Academic</a></li>
+                    <li class="nav-item ms-lg-2"><a
+                            class="btn btn-info text-dark fw-bold rounded-pill px-4 mt-2 mt-lg-0"
+                            href="login.html">Portal Login <i class="bi bi-arrow-up-right ms-1"></i></a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- header end -->
+
+
+
+    <header class="result-hero text-center">
+        <div class="container"><span class="eyebrow animate-in"><i class="bi bi-mortarboard-fill me-1"></i> Academic
+                Excellence</span>
+            <h1 class="animate-in delay-1">Student Result Portal</h1>
+            <p class="animate-in delay-2 text-body">Your hard work deserves to shine. Search your academic results quickly and
+                explore the achievements of our students.</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="container content-wrap mt-4">
+            <div class="row g-4">
+                <div class="col-lg-7 reveal">
+                    <div class="premium-panel p-4 p-md-5 h-100">
+                        <div class="panel-heading">
+                            <div class="panel-icon"><i class="bi bi-search"></i></div>
+                            <div>
+                                <h2>Find Your Result</h2>
+                                <p>Enter your academic information below.</p>
+                            </div>
+                        </div>
+                        <form id="resultSearchForm">
+                            <div class="row g-3">
+                                <div class="col-md-6"><label for="department"
+                                        class="form-label">Department</label><select class="form-select" id="department"
+                                        required>
+                                        <option value="" selected disabled>Select department</option>
+                                        <option>Computer</option>
+                                        <option>Electrical</option>
+                                        <option>Civil</option>
+                                        <option>Electronics</option>
+                                        <option>RAC</option>
+                                    </select></div>
+                                <div class="col-md-6"><label for="semester" class="form-label">Semester</label><select
+                                        class="form-select" id="semester" required>
+                                        <option value="" selected disabled>Select semester</option>
+                                        <option>1st</option>
+                                        <option>2nd</option>
+                                        <option>3rd</option>
+                                        <option>4th</option>
+                                        <option>5th</option>
+                                        <option>6th</option>
+                                        <option>7th</option>
+                                        <option>8th</option>
+                                    </select></div>
+                                <div class="col-md-6"><label for="passingYear" class="form-label">Passing
+                                        Year</label><input type="number" class="form-control" id="passingYear"
+                                        placeholder="e.g. 2026" min="2000" max="2100" required></div>
+                                <div class="col-md-6"><label for="studentId" class="form-label">Student ID</label><input
+                                        type="number" class="form-control" id="studentId" placeholder="Enter student ID"
+                                        required></div>
+                                <div class="col-12 d-flex flex-wrap align-items-center gap-3 pt-2"><button type="submit"
+                                        class="btn btn-search"><i class="bi bi-search me-2"></i>Search
+                                        Result</button><span class="form-note"><i
+                                            class="bi bi-shield-check me-1"></i>Your information is kept secure.</span>
+                                </div>
+                            </div>
+                            <div id="searchFeedback" class="mt-3" aria-live="polite"></div>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-lg-5 reveal">
+                    <div class="lookup-panel">
+                        <div class="panel-heading">
+                            <div class="panel-icon"><i class="bi bi-trophy"></i></div>
+                            <div>
+                                <h2>Quick Result Lookup</h2>
+                                <p>Look up a result using a student ID.</p>
+                            </div>
+                        </div>
+                        <form id="quickSearchForm">
+                            <div class="mb-3"><label for="quickStudentId" class="form-label">Student ID</label><input
+                                    type="number" class="form-control" id="quickStudentId"
+                                    placeholder="Enter student ID" required></div><button type="submit"
+                                class="btn btn-search w-100">Check Result <i
+                                    class="bi bi-arrow-right ms-2"></i></button>
+                            <div id="quickFeedback" class="small mt-3" aria-live="polite"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="results-section">
+            <div class="container">
+                <div class="text-center mb-4 reveal"><span class="section-kicker">Student Achievement</span>
+                    <h2 class="section-title">Last Year Result</h2>
+                    <p class="section-subtitle">Celebrating dedication, consistency, and academic success.</p>
+                </div>
+                <div class="table-panel reveal">
+                    <div class="table-toolbar">
+                        <div>
+                            <h3><i class="bi bi-journal-check me-2 text-success"></i>Academic Result Summary</h3><small
+                                class="text-secondary">Published student results</small>
+                        </div><span class="result-count">9 Records</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Roll No.</th>
+                                    <th>Student Name</th>
+                                    <th>Department</th>
+                                    <th>Semester</th>
+                                    <th>GPA</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="roll-badge">463762</span></td>
+                                    <td class="student-name">Md. Selim Islam</td>
+                                    <td>Computer</td>
+                                    <td>1st</td>
+                                    <td><span class="gpa-badge">3.78</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="roll-badge">463353</span></td>
+                                    <td class="student-name">Md. Rahoman Islam</td>
+                                    <td>Computer</td>
+                                    <td>3rd</td>
+                                    <td><span class="gpa-badge">3.92</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="roll-badge">463354</span></td>
+                                    <td class="student-name">Md. Rahim</td>
+                                    <td>Computer</td>
+                                    <td>5th</td>
+                                    <td><span class="gpa-badge">4.00</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="roll-badge">463355</span></td>
+                                    <td class="student-name">Md. Karim</td>
+                                    <td>Computer</td>
+                                    <td>7th</td>
+                                    <td><span class="gpa-badge">3.95</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="roll-badge">463395</span></td>
+                                    <td class="student-name">Md. Karim</td>
+                                    <td>Electrical</td>
+                                    <td>7th</td>
+                                    <td><span class="gpa-badge">3.95</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="roll-badge">463356</span></td>
+                                    <td class="student-name">Md. Karim</td>
+                                    <td>Electrical</td>
+                                    <td>7th</td>
+                                    <td><span class="gpa-badge">3.95</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="roll-badge">463357</span></td>
+                                    <td class="student-name">Md. Karim</td>
+                                    <td>Electrical</td>
+                                    <td>7th</td>
+                                    <td><span class="gpa-badge">3.95</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="roll-badge">463358</span></td>
+                                    <td class="student-name">Md. Karim</td>
+                                    <td>Civil</td>
+                                    <td>7th</td>
+                                    <td><span class="gpa-badge">3.95</span></td>
+                                </tr>
+                                <tr>
+                                    <td><span class="roll-badge">463359</span></td>
+                                    <td class="student-name">Md. Karim</td>
+                                    <td>Civil</td>
+                                    <td>7th</td>
+                                    <td><span class="gpa-badge">3.95</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 p-3 p-md-4"><small
+                            class="text-secondary">Showing 1–9 of 9 results</small>
+                        <nav aria-label="Result pages">
+                            <ul class="pagination mb-0">
+                                <li class="page-item disabled"><a class="page-link" href="#">Previous</a></li>
+                                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                                <li class="page-item"><a class="page-link" href="#">Next</a></li>
+                            </ul>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Section Start -->
+  <footer class="footer pt-5 pb-3">
+    <div class="container">
+      <div class="row g-4 pb-4">
+        <div class="col-12 col-md-6 col-lg-3 col-6 text-center">
+          <h5><i class="fa-solid fa-graduation-cap me-2"></i>Green Valley School</h5>
+          <p class="small mt-3">Established in 1985, Green Valley School is dedicated to nurturing knowledge, integrity,
+            creativity, and responsible leadership.</p>
+          <div class="footer-social d-flex gap-2 mt-3 col-6 mx-auto">
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          </div>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3 text-center">
+          <h5>Academic Resources</h5>
+          <ul class="list-unstyled small mt-3">
+            <li><a href="#"><i class="fa-solid fa-angle-right me-2"></i>Notice Board</a></li>
+            <li><a href="#"><i class="fa-solid fa-angle-right me-2"></i>Academic Calendar</a></li>
+            <li><a href="#"><i class="fa-solid fa-angle-right me-2"></i>Online Admission</a></li>
+            <li><a href="result.html"><i class="fa-solid fa-angle-right me-2"></i>Examination Results</a></li>
+            <li><a href="#"><i class="fa-solid fa-angle-right me-2"></i>Class Routine &amp; Syllabus</a></li>
+          </ul>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3 col-6 text-center">
+          <h5>Quick Portals</h5>
+          <ul class="list-unstyled small mt-3">
+            <li><a href="#"><i class="fa-solid fa-user-graduate me-2"></i>Student Portal</a></li>
+            <li><a href="#"><i class="fa-solid fa-chalkboard-user me-2"></i>Teacher Portal</a></li>
+            <li><a href="#"><i class="fa-solid fa-users me-2"></i>Parent Portal</a></li>
+          </ul>
+          <h6 class="text-white fw-bold mt-4">Office Hours</h6>
+          <p class="small mb-1">Sunday – Thursday: 8:00 AM – 3:00 PM</p>
+          <p class="small mb-0 office-closed">Closed Friday &amp; Saturday</p>
+        </div>
+        <div class="col-12 col-sm-6 col-lg-3 text-center">
+          <h5>Get in Touch</h5>
+          <ul class="list-unstyled small mt-3">
+            <li class="d-flex justify-content-center gap-3 mb-3"><i class="fa-solid fa-location-dot"></i><span>Dhanmondi
+                27, Dhaka</span></li>
+            <li class="d-flex justify-content-center gap-3 mb-3"><i class="fa-solid fa-phone"></i><span>+880
+                1700-000000</span></li>
+            <li class="d-flex justify-content-center gap-3 mb-3"><i
+                class="fa-regular fa-envelope"></i><span>info@school.edu.bd</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom pt-3">
+        <div class="row align-items-center gy-3">
+          <div class="col-12 col-md-6 text-center text-md-start"><small>© 2026 Green Valley School. All rights
+              reserved.</small></div>
+          <div class="col-12 col-md-6 text-center text-md-end small"><a href="#" class="me-3">Privacy Policy</a><a
+              href="#" class="me-3">Terms of Service</a><a href="#">Sitemap</a></div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+    <!-- Footer Section End -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        const revealItems = document.querySelectorAll(".reveal");
+        if ("IntersectionObserver" in window) {const observer = new IntersectionObserver((entries, obs) => {entries.forEach(entry => {if (entry.isIntersecting) {entry.target.classList.add("show"); obs.unobserve(entry.target)} })}, {threshold: .12}); revealItems.forEach(item => observer.observe(item));} else {revealItems.forEach(item => item.classList.add("show"));}
+        document.getElementById("resultSearchForm").addEventListener("submit", function (e) {e.preventDefault(); document.getElementById("searchFeedback").innerHTML = '<div class="alert alert-info mb-0 py-2"><i class="bi bi-info-circle me-2"></i>Form design is ready. Connect this form to your Django result-search view to retrieve real student results.</div>';});
+        document.getElementById("quickSearchForm").addEventListener("submit", function (e) {e.preventDefault(); document.getElementById("quickFeedback").textContent = "Connect this lookup form to your Django backend to show the student's actual GPA.";});
+    </script>
+</body>
+
+</html>

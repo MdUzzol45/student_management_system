@@ -1,0 +1,1015 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Students | Ideal High School</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        :root {
+            --primary-navy: #0f172a;
+            --accent-gold: #f59e0b;
+            --accent-teal: #14b8a6;
+            /* ★ বডির রঙ এখান থেকে বদলান */
+            --body-bg-top: #e8f0f7;
+            --body-bg-bottom: #f4f9fb;
+            --list-section-bg: #dce8f1;
+            /* ★ স্লাইডারের রঙ এখান থেকে বদলান */
+            --slider-from: #0f3d4c;
+            --slider-to: #0d9488;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: linear-gradient(180deg, var(--body-bg-top) 0%, var(--body-bg-bottom) 100%);
+            background-attachment: fixed;
+            color: #334155;
+            overflow-x: hidden;
+        }
+
+        /* Smooth Reveal Animation base */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Premium Banner Section */
+        .student-banner {
+            position: relative;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+            padding: 90px 0;
+            overflow: hidden;
+            border-bottom: 4px solid var(--accent-gold);
+        }
+
+        .banner-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--accent-gold);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+        }
+
+        .student-banner h1 {
+            font-weight: 800;
+            font-size: clamp(2rem, 4vw, 3.2rem);
+            margin-bottom: 15px;
+        }
+
+        .student-banner h1 span {
+            color: var(--accent-gold);
+        }
+
+        .student-banner p {
+            color: #94a3b8;
+            max-width: 600px;
+            margin: 0 auto 20px auto;
+            font-size: 1.05rem;
+        }
+
+        .breadcrumb-item a {
+            color: var(--accent-gold);
+            text-decoration: none;
+        }
+
+        .breadcrumb-item.active {
+            color: #94a3b8;
+        }
+
+        /* Decorative Circles in Banner */
+        .banner-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.03);
+            pointer-events: none;
+        }
+
+        .circle-one {
+            width: 300px;
+            height: 300px;
+            top: -100px;
+            right: -50px;
+        }
+
+        .circle-two {
+            width: 200px;
+            height: 200px;
+            bottom: -50px;
+            left: -50px;
+        }
+
+        /* Student list section gets its own tint */
+        .student-list-section {
+            background: var(--list-section-bg) !important;
+        }
+
+        /* Section Headings */
+        .section-heading {
+            margin-bottom: 50px;
+        }
+
+        .section-subtitle {
+            display: inline-block;
+            color: #0d9488;
+            background: rgba(20, 184, 166, 0.1);
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .section-heading h2 {
+            font-weight: 800;
+            color: var(--primary-navy);
+            font-size: clamp(1.8rem, 3vw, 2.4rem);
+        }
+
+        .section-heading h2 span {
+            color: #0d9488;
+        }
+
+        .section-heading p {
+            color: #64748b;
+            max-width: 550px;
+            margin: 10px auto 0 auto;
+        }
+
+        /* Premium Card Hover Effect */
+        .card,
+        .testimonial-card {
+            border: none;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+            transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+            background: #ffffff;
+        }
+
+        .card:hover,
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
+        }
+
+        /* ---------- Testimonial slider (new colours) ---------- */
+        .testimonial-card {
+            padding: 40px;
+            max-width: 750px;
+            margin: 0 auto;
+            text-align: center;
+            background: linear-gradient(135deg, var(--slider-from) 0%, var(--slider-to) 100%);
+            border-top: 4px solid var(--accent-gold);
+            box-shadow: 0 18px 45px rgba(13, 148, 136, 0.28);
+        }
+
+        .testimonial-card:hover {
+            box-shadow: 0 24px 55px rgba(13, 148, 136, 0.38);
+        }
+
+        .quote-icon {
+            font-size: 2.5rem;
+            color: var(--accent-gold);
+            line-height: 1;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-stars {
+            color: var(--accent-gold);
+            font-size: 1.1rem;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-card p {
+            font-size: 1.15rem;
+            font-style: italic;
+            color: #e8fbf8;
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .testimonial-user {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            text-align: left;
+        }
+
+        .testimonial-user img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid #fff;
+        }
+
+        .testimonial-user h5 {
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 2px;
+            font-size: 1.05rem;
+        }
+
+        .testimonial-user span {
+            font-size: 0.85rem;
+            color: #bdeee7;
+        }
+
+        /* Carousel Indicators Customization */
+        .carousel-indicators {
+            bottom: -45px;
+        }
+
+        .carousel-indicators [data-bs-target] {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #9fb8c4;
+            border: none;
+            opacity: 1;
+            transition: width 0.3s ease, background-color 0.3s ease;
+        }
+
+        .carousel-indicators .active {
+            width: 25px;
+            border-radius: 10px;
+            background-color: #0d9488;
+        }
+
+        /* ---------- Student details modal ---------- */
+        .student-modal .modal-dialog {
+            max-width: 780px;
+        }
+
+        .student-modal .modal-content {
+            border: 0;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(15, 23, 42, .4);
+        }
+
+        .student-modal.fade .modal-dialog {
+            transform: translateY(40px) scale(.96);
+            transition: transform .4s cubic-bezier(.2, .7, .2, 1);
+        }
+
+        .student-modal.show .modal-dialog {
+            transform: none;
+        }
+
+        .modal-backdrop.show {
+            opacity: .6;
+            backdrop-filter: blur(3px);
+        }
+
+        .sm-photo-col {
+            position: relative;
+            background: linear-gradient(160deg, var(--slider-from), var(--slider-to));
+        }
+
+        .sm-photo-col img {
+            width: 100%;
+            height: 100%;
+            min-height: 300px;
+            object-fit: cover;
+        }
+
+        .sm-photo-col::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, rgba(15, 23, 42, .55), transparent 55%);
+        }
+
+        .sm-class-tag {
+            position: absolute;
+            left: 16px;
+            bottom: 16px;
+            z-index: 1;
+            background: var(--accent-gold);
+            color: #1e293b;
+            font-weight: 700;
+            font-size: .8rem;
+            padding: .35rem .85rem;
+            border-radius: 999px;
+        }
+
+        .sm-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            z-index: 5;
+            width: 38px;
+            height: 38px;
+            border: 0;
+            border-radius: 50%;
+            background: #eef3f6;
+            color: var(--primary-navy);
+            display: grid;
+            place-items: center;
+            transition: all .2s ease;
+        }
+
+        .sm-close:hover {
+            background: var(--primary-navy);
+            color: #fff;
+            transform: rotate(90deg);
+        }
+
+        .sm-gpa {
+            display: inline-flex;
+            align-items: center;
+            gap: .4rem;
+            background: #fef3c7;
+            color: #b45309;
+            font-weight: 700;
+            font-size: .85rem;
+            padding: .3rem .8rem;
+            border-radius: 999px;
+        }
+
+        .sm-info-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sm-info-list li {
+            display: flex;
+            align-items: center;
+            gap: .85rem;
+            padding: .6rem 0;
+            border-bottom: 1px dashed rgba(15, 23, 42, .1);
+            font-size: .92rem;
+        }
+
+        .sm-info-list li:last-child {
+            border-bottom: 0;
+        }
+
+        .sm-info-list .si-icon {
+            width: 36px;
+            height: 36px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 10px;
+            background: rgba(20, 184, 166, .12);
+            color: #0d9488;
+        }
+
+        .sm-info-list small {
+            display: block;
+            color: #7a8794;
+            font-size: .72rem;
+            line-height: 1.2;
+        }
+
+        .sm-info-list .val {
+            color: var(--primary-navy);
+            font-weight: 600;
+        }
+
+        @media (max-width:767.98px) {
+            .sm-photo-col img {
+                min-height: 220px;
+                max-height: 260px;
+            }
+
+            .testimonial-card {
+                padding: 28px 20px;
+            }
+        }
+
+        @media (prefers-reduced-motion:reduce) {
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: .01ms !important;
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="topbar py-2">
+        <div class="container d-flex flex-wrap justify-content-center justify-content-md-end gap-3 gap-md-4">
+            <a href="mailto:school@gmail.com"><i class="bi bi-envelope me-2"></i>school@gmail.com</a><a
+                href="tel:+8801565642426"><i class="bi bi-telephone me-2"></i>+8801565642426</a><a href="login.html"><i
+                    class="bi bi-box-arrow-in-right me-1"></i>Login</a><a href="register.html"><i
+                    class="bi bi-person-plus me-1"></i>Register</a>
+        </div>
+    </div>
+    <nav class="navbar navbar-expand-lg main-nav sticky-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html"><span class="brand-mark"><i class="bi bi-mortarboard-fill"></i></span><span>Ideal <span class="text-info">High School</span></span></a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false"
+                aria-label="Toggle navigation"><i class="bi bi-list text-white fs-2"></i></button>
+            <div class="collapse navbar-collapse" id="mainNavbar">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="teacher.html">Teacher</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="student.html">Student</a></li>
+                    <li class="nav-item"><a class="nav-link" href="result.html">Result</a></li>
+                    <li class="nav-item"><a class="nav-link " href="academic.html">Academic</a></li>
+                    <li class="nav-item ms-lg-2"><a
+                        class="btn btn-info text-dark fw-bold rounded-pill px-4 mt-2 mt-lg-0"
+                        href="login.html">Portal Login <i class="bi bi-arrow-up-right ms-1"></i></a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+
+
+
+        <!-- Best Performing Students Section -->
+        <section class="section student-section py-5 reveal">
+            <div class="container py-3">
+
+                <div class="section-heading text-center">
+                    <span class="section-subtitle">ACADEMIC EXCELLENCE</span>
+                    <h2>Best Performing <span>Students</span></h2>
+                    <p>
+                        Recognizing outstanding academic achievements, leadership,
+                        and inspiring success stories in our institution.
+                    </p>
+                </div>
+
+                <div class="row g-4">
+                    <!-- Student 1 -->
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card premium-student-card text-center p-3 h-100 position-relative">
+                            <span
+                                class="badge bg-warning text-dark position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill fw-bold shadow-sm">
+                                <i class="bi bi-trophy-fill me-1"></i> GPA 5.00
+                            </span>
+                            <div class="student-img-wrapper mx-auto mt-3 mb-3">
+                                <img src="images/students/student1.jpg"
+                                    class="rounded-circle object-fit-cover shadow"
+                                    style="width: 110px; height: 110px;" alt="Aisha Rahman"
+                                    onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80'">
+                            </div>
+                            <div class="card-body px-0">
+                                <h5 class="fw-bold text-navy mb-1">Aisha Rahman</h5>
+                                <p class="text-teal small fw-semibold mb-2">Class 10 • Science Section</p>
+                                <p class="text-muted small mb-3">"Achieved 1st place in the annual board
+                                    examinations
+                                    with distinction."</p>
+                                <button type="button" data-student="0"
+                                    class="btn btn-outline-navy btn-sm rounded-pill px-4 fw-semibold view-student">View
+                                    Profile</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Student 2 -->
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card premium-student-card text-center p-3 h-100 position-relative">
+                            <span
+                                class="badge bg-warning text-dark position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill fw-bold shadow-sm">
+                                <i class="bi bi-trophy-fill me-1"></i> GPA 5.00
+                            </span>
+                            <div class="student-img-wrapper mx-auto mt-3 mb-3">
+                                <img src="images/students/student2.jpg"
+                                    class="rounded-circle object-fit-cover shadow"
+                                    style="width: 110px; height: 110px;" alt="Bilal Hossain"
+                                    onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80'">
+                            </div>
+                            <div class="card-body px-0">
+                                <h5 class="fw-bold text-navy mb-1">Bilal Hossain</h5>
+                                <p class="text-teal small fw-semibold mb-2">Class 9 • Science Section</p>
+                                <p class="text-muted small mb-3">"State-level science fair champion and math
+                                    olympiad
+                                    gold medalist."</p>
+                                <button type="button" data-student="1"
+                                    class="btn btn-outline-navy btn-sm rounded-pill px-4 fw-semibold view-student">View
+                                    Profile</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Student 3 -->
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card premium-student-card text-center p-3 h-100 position-relative">
+                            <span
+                                class="badge bg-warning text-dark position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill fw-bold shadow-sm">
+                                <i class="bi bi-trophy-fill me-1"></i> GPA 4.92
+                            </span>
+                            <div class="student-img-wrapper mx-auto mt-3 mb-3">
+                                <img src="images/students/student3.jpg"
+                                    class="rounded-circle object-fit-cover shadow"
+                                    style="width: 110px; height: 110px;" alt="Chadni Akter"
+                                    onerror="this.src='https://images.unsplash.com/photo-1517841905240-472988babdf9?w=200&auto=format&fit=crop&q=80'">
+                            </div>
+                            <div class="card-body px-0">
+                                <h5 class="fw-bold text-navy mb-1">Chadni Akter</h5>
+                                <p class="text-teal small fw-semibold mb-2">Class 8 • General Section</p>
+                                <p class="text-muted small mb-3">"Exceptional in literary debates, essay writing and
+                                    cultural activities."</p>
+                                <button type="button" data-student="2"
+                                    class="btn btn-outline-navy btn-sm rounded-pill px-4 fw-semibold view-student">View
+                                    Profile</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Student 4 -->
+                    <div class="col-lg-3 col-md-6">
+                        <div class="card premium-student-card text-center p-3 h-100 position-relative">
+                            <span
+                                class="badge bg-warning text-dark position-absolute top-0 end-0 m-3 px-3 py-2 rounded-pill fw-bold shadow-sm">
+                                <i class="bi bi-trophy-fill me-1"></i> GPA 4.90
+                            </span>
+                            <div class="student-img-wrapper mx-auto mt-3 mb-3">
+                                <img src="images/students/student4.jpg"
+                                    class="rounded-circle object-fit-cover shadow"
+                                    style="width: 110px; height: 110px;" alt="Tanvir Ahmed"
+                                    onerror="this.src='https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80'">
+                            </div>
+                            <div class="card-body px-0">
+                                <h5 class="fw-bold text-navy mb-1">Tanvir Ahmed</h5>
+                                <p class="text-teal small fw-semibold mb-2">Class 10 • Commerce Section</p>
+                                <p class="text-muted small mb-3">"School football team captain and brilliant
+                                    academic
+                                    performer."</p>
+                                <button type="button" data-student="3"
+                                    class="btn btn-outline-navy btn-sm rounded-pill px-4 fw-semibold view-student">View
+                                    Profile</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Student Community List Section -->
+        <section class="section student-list-section py-5 bg-light reveal">
+            <div class="container py-3">
+
+                <div class="section-heading text-center">
+                    <span class="section-subtitle">OUR STUDENT COMMUNITY</span>
+                    <h2>Meet Our <span>Students</span></h2>
+                    <p>
+                        Every student has a unique story, unbridled potential and a bright future.
+                    </p>
+                </div>
+
+                <div class="row g-4">
+                    <!-- Student Item 1 -->
+                    <div class="col-lg-3 col-md-6">
+                        <div
+                            class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden bg-white student-item-card">
+                            <div class="position-relative">
+                                <img src="images/students/student5.jpg" class="card-img-top object-fit-cover"
+                                    style="height: 220px;" alt="Sabrina Sultana"
+                                    onerror="this.src='https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=300&auto=format&fit=crop&q=80'">
+                                <span
+                                    class="badge bg-dark bg-opacity-75 position-absolute bottom-0 start-0 m-3 px-2 py-1 small">Class
+                                    7</span>
+                            </div>
+                            <div class="card-body text-center p-4">
+                                <h6 class="fw-bold text-navy mb-1">Sabrina Sultana</h6>
+                                <p class="text-muted small mb-3">Roll: 1245 • ID: #GS-982</p>
+                                <button type="button" data-student="4"
+                                    class="btn btn-teal-outline btn-sm rounded-pill w-100 fw-semibold view-student">View
+                                    Details</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Student Item 2 -->
+                    <div class="col-lg-3 col-md-6">
+                        <div
+                            class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden bg-white student-item-card">
+                            <div class="position-relative">
+                                <img src="images/students/student6.jpg" class="card-img-top object-fit-cover"
+                                    style="height: 220px;" alt="Rafiqul Islam"
+                                    onerror="this.src='https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=300&auto=format&fit=crop&q=80'">
+                                <span
+                                    class="badge bg-dark bg-opacity-75 position-absolute bottom-0 start-0 m-3 px-2 py-1 small">Class
+                                    9</span>
+                            </div>
+                            <div class="card-body text-center p-4">
+                                <h6 class="fw-bold text-navy mb-1">Rafiqul Islam</h6>
+                                <p class="text-muted small mb-3">Roll: 1102 • ID: #GS-764</p>
+                                <button type="button" data-student="5"
+                                    class="btn btn-teal-outline btn-sm rounded-pill w-100 fw-semibold view-student">View
+                                    Details</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Student Item 3 -->
+                    <div class="col-lg-3 col-md-6">
+                        <div
+                            class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden bg-white student-item-card">
+                            <div class="position-relative">
+                                <img src="images/students/student7.jpg" class="card-img-top object-fit-cover"
+                                    style="height: 220px;" alt="Mehnaz Tabassum"
+                                    onerror="this.src='https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=300&auto=format&fit=crop&q=80'">
+                                <span
+                                    class="badge bg-dark bg-opacity-75 position-absolute bottom-0 start-0 m-3 px-2 py-1 small">Class
+                                    6</span>
+                            </div>
+                            <div class="card-body text-center p-4">
+                                <h6 class="fw-bold text-navy mb-1">Mehnaz Tabassum</h6>
+                                <p class="text-muted small mb-3">Roll: 1308 • ID: #GS-541</p>
+                                <button type="button" data-student="6"
+                                    class="btn btn-teal-outline btn-sm rounded-pill w-100 fw-semibold view-student">View
+                                    Details</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Student Item 4 -->
+                    <div class="col-lg-3 col-md-6">
+                        <div
+                            class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden bg-white student-item-card">
+                            <div class="position-relative">
+                                <img src="images/students/student8.jpg" class="card-img-top object-fit-cover"
+                                    style="height: 220px;" alt="Imran Hossain"
+                                    onerror="this.src='https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=300&auto=format&fit=crop&q=80'">
+                                <span
+                                    class="badge bg-dark bg-opacity-75 position-absolute bottom-0 start-0 m-3 px-2 py-1 small">Class
+                                    10</span>
+                            </div>
+                            <div class="card-body text-center p-4">
+                                <h6 class="fw-bold text-navy mb-1">Imran Hossain</h6>
+                                <p class="text-muted small mb-3">Roll: 1012 • ID: #GS-230</p>
+                                <button type="button" data-student="7"
+                                    class="btn btn-teal-outline btn-sm rounded-pill w-100 fw-semibold view-student">View
+                                    Details</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- Student Feedback / Testimonial Section -->
+        <section class="section feedback-section py-5 reveal mb-5">
+            <div class="container py-4">
+
+                <div class="section-heading text-center">
+                    <span class="section-subtitle">STUDENT EXPERIENCES</span>
+                    <h2>What Our Students <span>Say</span></h2>
+                    <p>
+                        Hear directly from our students about their vibrant learning journey.
+                    </p>
+                </div>
+
+                <div id="fb" class="carousel slide pb-5" data-bs-ride="carousel" data-bs-interval="4000">
+
+                    <div class="carousel-inner">
+
+                        <!-- Feedback 1 -->
+                        <div class="carousel-item active">
+                            <div class="testimonial-card">
+                                <div class="quote-icon"><i class="bi bi-quote"></i></div>
+                                <div class="testimonial-stars">★★★★★</div>
+                                <p>
+                                    "The teachers here truly care about our growth, discipline and success. I feel
+                                    inspired to achieve my dreams every single day."
+                                </p>
+                                <div class="testimonial-user">
+                                    <img src="images/students/student1.jpg" alt="Aisha Rahman"
+                                        onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=60'">
+                                    <div>
+                                        <h5>Aisha Rahman</h5>
+                                        <span>Class 10 Student</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Feedback 2 -->
+                        <div class="carousel-item">
+                            <div class="testimonial-card">
+                                <div class="quote-icon"><i class="bi bi-quote"></i></div>
+                                <div class="testimonial-stars">★★★★★</div>
+                                <p>
+                                    "Great science labs, a rich library and a friendly environment make learning
+                                    both
+                                    enjoyable and exciting."
+                                </p>
+                                <div class="testimonial-user">
+                                    <img src="images/students/student2.jpg" alt="Bilal Hossain"
+                                        onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&fit=crop&q=60'">
+                                    <div>
+                                        <h5>Bilal Hossain</h5>
+                                        <span>Class 9 Student</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Feedback 3 -->
+                        <div class="carousel-item">
+                            <div class="testimonial-card">
+                                <div class="quote-icon"><i class="bi bi-quote"></i></div>
+                                <div class="testimonial-stars">★★★★★</div>
+                                <p>
+                                    "I love the co-curricular activities and sports programs. This school helps me
+                                    discover and excel in my hidden talents."
+                                </p>
+                                <div class="testimonial-user">
+                                    <img src="images/students/student3.jpg" alt="Chadni Akter"
+                                        onerror="this.src='https://images.unsplash.com/photo-1517841905240-472988babdf9?w=100&auto=format&fit=crop&q=60'">
+                                    <div>
+                                        <h5>Chadni Akter</h5>
+                                        <span>Class 8 Student</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Carousel Indicators -->
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#fb" data-bs-slide-to="0" class="active"
+                            aria-current="true" aria-label="Feedback 1"></button>
+                        <button type="button" data-bs-target="#fb" data-bs-slide-to="1"
+                            aria-label="Feedback 2"></button>
+                        <button type="button" data-bs-target="#fb" data-bs-slide-to="2"
+                            aria-label="Feedback 3"></button>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Student Details Modal (opens on top of the page) -->
+    <div class="modal fade student-modal" id="studentModal" tabindex="-1" aria-labelledby="smName" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <button type="button" class="sm-close" data-bs-dismiss="modal" aria-label="Close"><i
+                        class="bi bi-x-lg"></i></button>
+                <div class="row g-0">
+                    <div class="col-md-5 sm-photo-col">
+                        <img id="smImg" src="" alt="Student">
+                        <span class="sm-class-tag" id="smClassTag">Class</span>
+                    </div>
+                    <div class="col-md-7 p-4 p-md-5">
+                        <span class="section-subtitle">STUDENT PROFILE</span>
+                        <h3 class="fw-bold mb-2" style="color:var(--primary-navy)" id="smName">Name</h3>
+                        <div class="mb-3" id="smGpaWrap"><span class="sm-gpa"><i class="bi bi-trophy-fill"></i> GPA <span
+                                    id="smGpa"></span></span></div>
+                        <p class="text-muted small mb-3" id="smAbout" style="line-height:1.8"></p>
+                        <ul class="sm-info-list">
+                            <li data-row="class"><span class="si-icon"><i class="bi bi-journal-bookmark"></i></span>
+                                <div><small>Class</small><span class="val" id="smClass"></span></div>
+                            </li>
+                            <li data-row="section"><span class="si-icon"><i class="bi bi-diagram-3"></i></span>
+                                <div><small>Section</small><span class="val" id="smSection"></span></div>
+                            </li>
+                            <li data-row="roll"><span class="si-icon"><i class="bi bi-list-ol"></i></span>
+                                <div><small>Roll No.</small><span class="val" id="smRoll"></span></div>
+                            </li>
+                            <li data-row="id"><span class="si-icon"><i class="bi bi-person-badge"></i></span>
+                                <div><small>Student ID</small><span class="val" id="smId"></span></div>
+                            </li>
+                            <li data-row="guardian"><span class="si-icon"><i class="bi bi-people"></i></span>
+                                <div><small>Guardian</small><span class="val" id="smGuardian"></span></div>
+                            </li>
+                        </ul>
+                        <div class="text-end mt-4">
+                            <button type="button" class="btn btn-dark rounded-pill px-4"
+                                data-bs-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Footer Section Start -->
+
+    <footer class="footer pt-5 pb-3">
+        <div class="container">
+
+            <div class="row g-4 pb-4">
+
+                <!-- School Info -->
+                <div class="col-12 col-md-6 col-lg-3 col-6 text-center">
+                    <h5>
+                        <i class="fa-solid fa-graduation-cap me-2"></i>
+                        Green Valley School
+                    </h5>
+
+                    <p class="small mt-3">
+                        Established in 1985, Green Valley School is dedicated
+                        to nurturing knowledge, integrity, creativity,
+                        and responsible leadership.
+                    </p>
+
+                    <div class="footer-social d-flex gap-2 mt-3 col-6 mx-auto ">
+                        <a href="#" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f "></i>
+                        </a>
+                        <a href="#" aria-label="YouTube">
+                            <i class="fa-brands fa-youtube"></i>
+                        </a>
+                        <a href="#" aria-label="LinkedIn">
+                            <i class="fa-brands fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Academic Resources -->
+                <div class="col-12 col-sm-6 col-lg-3 text-center">
+                    <h5>Academic Resources</h5>
+
+                    <ul class="list-unstyled small mt-3">
+                        <li><a href="#"><i class="fa-solid fa-angle-right me-2"></i>Notice Board</a></li>
+                        <li><a href="#"><i class="fa-solid fa-angle-right me-2"></i>Academic Calendar</a></li>
+                        <li><a href="#"><i class="fa-solid fa-angle-right me-2"></i>Online Admission</a></li>
+                        <li><a href="result.html"><i class="fa-solid fa-angle-right me-2"></i>Examination
+                                Results</a>
+                        </li>
+                        <li><a href="#"><i class="fa-solid fa-angle-right me-2"></i>Class Routine &amp; Syllabus</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Quick Portals -->
+                <div class="col-12 col-sm-6 col-lg-3 col-6 text-center">
+                    <h5>Quick Portals</h5>
+
+                    <ul class="list-unstyled small mt-3">
+                        <li><a href="#"><i class="fa-solid fa-user-graduate me-2"></i>Student Portal</a></li>
+                        <li><a href="#"><i class="fa-solid fa-chalkboard-user me-2"></i>Teacher Portal</a></li>
+                        <li><a href="#"><i class="fa-solid fa-users me-2"></i>Parent Portal</a></li>
+                    </ul>
+
+                    <h6 class="text-white fw-bold mt-4">Office Hours</h6>
+                    <p class="small mb-1">Sunday – Thursday: 8:00 AM – 3:00 PM</p>
+                    <p class="small mb-0 office-closed">Closed Friday &amp; Saturday</p>
+                </div>
+                <!-- Column 4 -->
+                <div class="col-12 col-sm-6 col-lg-3 text-center">
+                    <h5>Get in Touch</h5>
+
+                    <ul class="list-unstyled small mt-3">
+                        <li class="d-flex justify-content-center gap-3 mb-3">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <span>Dhanmondi 27, Dhaka</span>
+                        </li>
+
+                        <li class="d-flex justify-content-center gap-3 mb-3">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>+880 1700-000000</span>
+                        </li>
+
+                        <li class="d-flex justify-content-center gap-3 mb-3">
+                            <i class="fa-regular fa-envelope"></i>
+                            <span>info@school.edu.bd</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom pt-3">
+
+                <div class="row align-items-center gy-3">
+
+                    <div class="col-12 col-md-6 text-center text-md-start">
+                        <small>
+                            © 2026 Green Valley School. All rights reserved.
+                        </small>
+                    </div>
+
+                    <div class="col-12 col-md-6 text-center text-md-end small">
+                        <a href="#" class="me-3">Privacy Policy</a>
+                        <a href="#" class="me-3">Terms of Service</a>
+                        <a href="#">Sitemap</a>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- Footer Section End -->
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="js/script.js"></script>
+
+    <!-- Scroll Reveal Animation Logic -->
+    <script>
+        const revealElements = document.querySelectorAll(".reveal");
+        if ("IntersectionObserver" in window) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add("active");
+                });
+            }, {threshold: 0.10});
+            revealElements.forEach(el => observer.observe(el));
+        } else {
+            revealElements.forEach(el => el.classList.add("active"));
+        }
+    </script>
+
+    <!-- Student details modal -->
+    <script>
+        // প্রতিটি ছাত্রের তথ্য এখানে বদলে নিন (ক্রম = বাটনের data-student নম্বর)
+        // যে ঘরটি ফাঁকা ("") রাখবেন, সেটি পপআপে দেখাবে না।
+        const students = [
+            { name: "Aisha Rahman", cls: "Class 10", section: "Science", roll: "1001", id: "#GS-101", gpa: "5.00", guardian: "Mr. Abdur Rahman",
+              about: "Achieved 1st place in the annual board examinations with distinction." },
+            { name: "Bilal Hossain", cls: "Class 9", section: "Science", roll: "0902", id: "#GS-102", gpa: "5.00", guardian: "Mr. Anwar Hossain",
+              about: "State-level science fair champion and math olympiad gold medalist." },
+            { name: "Chadni Akter", cls: "Class 8", section: "General", roll: "0803", id: "#GS-103", gpa: "4.92", guardian: "Mrs. Shirin Akter",
+              about: "Exceptional in literary debates, essay writing and cultural activities." },
+            { name: "Tanvir Ahmed", cls: "Class 10", section: "Commerce", roll: "1004", id: "#GS-104", gpa: "4.90", guardian: "Mr. Kamal Ahmed",
+              about: "School football team captain and brilliant academic performer." },
+            { name: "Sabrina Sultana", cls: "Class 7", section: "General", roll: "1245", id: "#GS-982", gpa: "", guardian: "Mr. Jahangir Alam",
+              about: "A cheerful and hardworking student who actively takes part in class activities." },
+            { name: "Rafiqul Islam", cls: "Class 9", section: "General", roll: "1102", id: "#GS-764", gpa: "", guardian: "Mr. Nazrul Islam",
+              about: "A disciplined student with a strong interest in mathematics and sports." },
+            { name: "Mehnaz Tabassum", cls: "Class 6", section: "General", roll: "1308", id: "#GS-541", gpa: "", guardian: "Mrs. Farhana Tabassum",
+              about: "A curious learner who loves reading and creative writing." },
+            { name: "Imran Hossain", cls: "Class 10", section: "General", roll: "1012", id: "#GS-230", gpa: "", guardian: "Mr. Delwar Hossain",
+              about: "A responsible student preparing seriously for the board examinations." }
+        ];
+
+        const modalEl = document.getElementById("studentModal");
+        const modal = new bootstrap.Modal(modalEl);
+        const el = id => document.getElementById(id);
+
+        function setRow(key, value, targetId) {
+            const li = modalEl.querySelector('[data-row="' + key + '"]');
+            if (value) { el(targetId).textContent = value; li.classList.remove("d-none"); }
+            else { li.classList.add("d-none"); }
+        }
+
+        document.querySelectorAll(".view-student").forEach(btn => {
+            btn.addEventListener("click", () => {
+                const s = students[+btn.dataset.student];
+                if (!s) return;
+
+                // ছবিটি ক্লিক করা কার্ড থেকেই নেওয়া হয়
+                const cardImg = btn.closest(".card").querySelector("img");
+                el("smImg").src = cardImg ? (cardImg.currentSrc || cardImg.src) : "";
+                el("smImg").alt = s.name;
+
+                el("smName").textContent = s.name;
+                el("smClassTag").textContent = s.cls;
+                el("smAbout").textContent = s.about;
+                el("smGpaWrap").classList.toggle("d-none", !s.gpa);
+                el("smGpa").textContent = s.gpa;
+
+                setRow("class", s.cls, "smClass");
+                setRow("section", s.section, "smSection");
+                setRow("roll", s.roll, "smRoll");
+                setRow("id", s.id, "smId");
+                setRow("guardian", s.guardian, "smGuardian");
+
+                modal.show();
+            });
+        });
+    </script>
+</body>
+
+</html>
