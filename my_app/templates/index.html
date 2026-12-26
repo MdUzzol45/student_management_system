@@ -1,853 +1,350 @@
+{% extends "base.html" %}
+
 {% load static %}
 
+{% block content %}
 
-<!doctype html>
-<html lang="en">
+<!-- Hero -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center g-4">
 
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Home | Ideal High School</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+            <div class="col-lg-5 text-center">
+                <span class="section-tag">WELCOME TO OUR SCHOOL</span>
 
-    <style>
-        /* ---------- Animations (added on top of css/style.css) ---------- */
-        html {
-            scroll-behavior: smooth
-        }
+                <div class="hero-text-wrap" id="heroText">
+                    <h1 class="hero-slide-text">Building A Better <span>Future Together</span></h1>
 
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(28px)
-            }
+                    <p class="hero-slide-text">
+                        We provide quality education and a friendly learning environment to
+                        help students achieve their dreams.
+                    </p>
+                </div>
 
-            to {
-                opacity: 1;
-                transform: none
-            }
-        }
+                <a href="#history" class="btn primary-btn">
+                    Explore More <i class="bi bi-arrow-right"></i>
+                </a>
 
-        @keyframes float {
+                <a href="#programs" class="btn outline-btn">Our Programs</a>
 
-            0%,
-            100% {
-                transform: translateY(0)
-            }
+                <div class="hero-stats mx-auto">
+                    <div>
+                        <h3 data-count="{{ statistics.students|default:0 }}" data-suffix="+">
+                            {{ statistics.students|default:0 }}+
+                        </h3>
+                        <p>Students</p>
+                    </div>
 
-            50% {
-                transform: translateY(-10px)
-            }
-        }
+                    <div>
+                        <h3 data-count="{{ statistics.teachers|default:0 }}" data-suffix="+">
+                            {{ statistics.teachers|default:0 }}+
+                        </h3>
+                        <p>Teachers</p>
+                    </div>
 
-        @keyframes kenburns {
-            from {
-                transform: scale(1)
-            }
+                    <div>
+                        <h3 data-count="{{ statistics.years_experience|default:0 }}" data-suffix="+">
+                            {{ statistics.years_experience|default:0 }}+
+                        </h3>
+                        <p>Years Experience</p>
+                    </div>
+                </div>
+            </div>
 
-            to {
-                transform: scale(1.08)
-            }
-        }
-
-        @keyframes grow {
-            from {
-                transform: scaleX(0)
-            }
-
-            to {
-                transform: scaleX(1)
-            }
-        }
-
-        /* Hero: plays once on page load */
-        .hero-section .col-lg-5>* {
-            animation: fadeUp .8s cubic-bezier(.2, .7, .2, 1) both
-        }
-
-        .hero-section .col-lg-5>:nth-child(1) {
-            animation-delay: .05s
-        }
-
-        .hero-section .col-lg-5>:nth-child(2) {
-            animation-delay: .2s
-        }
-
-        .hero-section .col-lg-5>:nth-child(3) {
-            animation-delay: .35s
-        }
-
-        .hero-section .col-lg-5>:nth-child(4) {
-            animation-delay: .5s
-        }
-
-        .hero-section .col-lg-5>:nth-child(5) {
-            animation-delay: .65s
-        }
-
-        .hero-carousel {
-            animation: fadeUp 1s .3s cubic-bezier(.2, .7, .2, 1) both;
-            overflow: hidden
-        }
-
-        .hero-carousel .carousel-item.active img {
-            animation: kenburns 7s ease-out forwards
-        }
-
-        .experience-box {
-            animation: float 4s ease-in-out infinite
-        }
-
-        /* Hero text slide animation (synced with carousel) */
-        @keyframes textOut {
-            to {
-                opacity: 0;
-                transform: translateX(calc(var(--dir, 1) * -60px))
-            }
-        }
-
-        @keyframes textIn {
-            from {
-                opacity: 0;
-                transform: translateX(calc(var(--dir, 1) * 60px))
-            }
-
-            to {
-                opacity: 1;
-                transform: none
-            }
-        }
-
-        .hero-text-wrap {
-            overflow: hidden;
-            padding: 4px 0
-        }
-
-        .hero-slide-text {
-            will-change: transform, opacity
-        }
-
-        .hero-text-wrap .hero-slide-text.is-out {
-            animation: textOut .45s ease-in forwards;
-        }
-
-        .hero-text-wrap .hero-slide-text.is-in {
-            animation: textIn .7s cubic-bezier(.2, .7, .2, 1) both;
-        }
-
-        .hero-text-wrap p.hero-slide-text.is-in {
-            animation-delay: .12s
-        }
-
-        /* Scroll reveal (class added by JS so nothing is hidden if JS fails) */
-        .reveal {
-            opacity: 0;
-            transform: translateY(32px);
-            transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1);
-            transition-delay: var(--d, 0s)
-        }
-
-        .reveal.from-left {
-            transform: translateX(-40px)
-        }
-
-        .reveal.from-right {
-            transform: translateX(40px)
-        }
-
-        .reveal.zoom {
-            transform: scale(.92) translateY(18px)
-        }
-
-        .reveal.show {
-            opacity: 1;
-            transform: none
-        }
-
-        /* Heading lines draw themselves */
-        .title-line {
-            transform: scaleX(0);
-            transform-origin: center
-        }
-
-        .title-line.show {
-            animation: grow .7s .3s ease forwards
-        }
-
-        /* Hover effects */
-        .program-card,
-        .teacher-card,
-        .card.shadow-lg {
-            transition: transform .3s ease, box-shadow .3s ease
-        }
-
-        .program-card:hover,
-        .teacher-card:hover,
-        .card.shadow-lg.reveal.show:hover {
-            transform: translateY(-8px)
-        }
-
-        .program-icon {
-            transition: transform .4s ease
-        }
-
-        .program-card:hover .program-icon {
-            transform: rotate(-8deg) scale(1.12)
-        }
-
-        .program-card a i,
-        .btn i {
-            display: inline-block;
-            transition: transform .25s ease
-        }
-
-        .program-card a:hover i,
-        .btn:hover i {
-            transform: translateX(5px)
-        }
-
-        .teacher-card img {
-            transition: transform .5s ease
-        }
-
-        .teacher-card:hover img {
-            transform: scale(1.06)
-        }
-
-        .history-image img {
-            transition: transform .5s ease
-        }
-
-        .history-image:hover img {
-            transform: scale(1.03)
-        }
-
-        .notice-item {
-            transition: transform .3s ease, box-shadow .3s ease
-        }
-
-        .notice-item:hover {
-            transform: translateX(8px)
-        }
-
-        .footer li a {
-            transition: padding-left .2s ease, color .2s ease
-        }
-
-        .footer li a:hover {
-            padding-left: 4px
-        }
-
-        @media (prefers-reduced-motion:reduce) {
-
-            *,
-            *::before,
-            *::after {
-                animation: none !important;
-                transition-duration: .01ms !important;
-                scroll-behavior: auto !important
-            }
-
-            .reveal,
-            .title-line {
-                opacity: 1 !important;
-                transform: none !important
-            }
-        }
-    </style>
-</head>
-
-<body class="">
-    <div class="topbar py-2">
-        <div class="container d-flex flex-wrap justify-content-center justify-content-md-end gap-3 gap-md-4">
-            <a href="mailto:school@gmail.com"><i class="bi bi-envelope me-2"></i>school@gmail.com</a>
-            <a href="tel:+8801565642426"><i class="bi bi-telephone me-2"></i>+8801565642426</a>
-            <a href="login.html"><i class="bi bi-box-arrow-in-right me-1"></i>Login</a>
-            <a href="register.html"><i class="bi bi-person-plus me-1"></i>Register</a>
+            <div class="col-lg-7">
+                <div id="schoolCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel"
+                    data-bs-interval="5000">
+                    <div class="carousel-inner">
+                        <div class="carousel-item active"><img src="{% static 'img/b1.jpg' %}" alt="School Campus">
+                        </div>
+                        <div class="carousel-item"><img src="{% static 'img/b2.jpg' %}" alt="School Activities"></div>
+                        <div class="carousel-item"><img src="{% static 'img/b3.jpg' %}" alt="School Students"></div>
+                        <div class="carousel-item"><img src="{% static 'img/b4.jpg' %}" alt="School Building"></div>
+                        <div class="carousel-item"><img src="{% static 'img/b5.jpg' %}" alt="School Environment"></div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#schoolCarousel"
+                        data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#schoolCarousel"
+                        data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+                </div>
+            </div>
         </div>
     </div>
-    <nav class="navbar navbar-expand-lg main-nav sticky-top">
-        <div class="container">
-            <a class="navbar-brand d-flex align-items-center" href="index.html"><span class="brand-mark"><i
-                        class="bi bi-mortarboard-fill"></i></span><span>Ideal <span class="text-info">High
-                        School</span></span></a>
-            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
-                data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false"
-                aria-label="Toggle navigation"><i class="bi bi-list text-white fs-2"></i></button>
-            <div class="collapse navbar-collapse" id="mainNavbar">
-                <ul class="navbar-nav ms-auto align-items-lg-center">
-                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
-                    <li class="nav-item"><a class="nav-link " href="about.html">About</a></li>
-                    <li class="nav-item"><a class="nav-link " href="teacher.html">Teacher</a></li>
-                    <li class="nav-item"><a class="nav-link " href="student.html">Student</a></li>
-                    <li class="nav-item"><a class="nav-link " href="result.html">Result</a></li>
-                    <li class="nav-item"><a class="nav-link " href="academic.html">Academic</a></li>
-                    <li class="nav-item ms-lg-2"><a
-                            class="btn btn-info text-dark fw-bold rounded-pill px-4 mt-2 mt-lg-0"
-                            href="login.html">Portal Login <i class="bi bi-arrow-up-right ms-1"></i></a></li>
-                </ul>
-            </div>
-        </div>
-    </nav>
+</section>
 
-    <!-- Hero -->
-    <section class="hero-section">
-        <div class="container">
-            <div class="row align-items-center g-4">
-                <div class="col-lg-5 text-center">
-                    <span class="section-tag">WELCOME TO OUR SCHOOL</span>
-                    <div class="hero-text-wrap" id="heroText">
-                        <h1 class="hero-slide-text">Building A Better <span>Future Together</span></h1>
-                        <p class="hero-slide-text">We provide quality education and a friendly learning environment to
-                            help students achieve their dreams.</p>
-                    </div>
-                    <a href="#history" class="btn primary-btn">Explore More <i class="bi bi-arrow-right"></i></a>
-                    <a href="#programs" class="btn outline-btn">Our Programs</a>
-                    <div class="hero-stats mx-auto">
-                        <div>
-                            <h3 data-count="1500" data-suffix="+">1500+</h3>
-                            <p>Students</p>
-                        </div>
-                        <div>
-                            <h3 data-count="60" data-suffix="+">60+</h3>
-                            <p>Teachers</p>
-                        </div>
-                        <div>
-                            <h3 data-count="25" data-suffix="+">25+</h3>
-                            <p>Years Experience</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-7">
-                    <div id="schoolCarousel" class="carousel slide hero-carousel" data-bs-ride="carousel"
-                        data-bs-interval="5000">
-                        <div class="carousel-inner">
-                            <div class="carousel-item active"><img src="{% static './img/b1.jpg' %}}" alt="School Campus"></div>
-                            <div class="carousel-item"><img src="{% static './img/b2.jpg' %}}" alt="School Activities"></div>
-                            <div class="carousel-item"><img src="./img/b3.jpg" alt="School Students"></div>
-                            <div class="carousel-item"><img src="./img/b4.jpg" alt="School Building"></div>
-                            <div class="carousel-item"><img src="./img/b5.jpg" alt="School Environment"></div>
-                        </div>
-                        <button class="carousel-control-prev" type="button" data-bs-target="#schoolCarousel"
-                            data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button>
-                        <button class="carousel-control-next" type="button" data-bs-target="#schoolCarousel"
-                            data-bs-slide="next"><span class="carousel-control-next-icon"></span></button>
+<!-- School History -->
+<section class="history-section section-padding" id="history">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-6">
+                <div class="history-image" data-anim="from-left">
+                    <img src="{% static 'img/b4.jpg' %}" alt="School History">
+                    <div class="experience-box">
+                        <h2>25+</h2>
+                        <p>Years of Excellence</p>
                     </div>
                 </div>
             </div>
+            <div class="col-lg-6" data-anim="from-right">
+                <span class="section-tag">ABOUT OUR SCHOOL</span>
+                <h2 class="section-title">Welcome To Green Valley School</h2>
+                <p>Green Valley School is committed to providing quality education and building a strong foundation
+                    for every student. Our goal is to develop knowledgeable, creative and responsible citizens.</p>
+                <p>We believe that every student has the potential to succeed. Our experienced teachers and
+                    supportive environment help students discover their abilities and reach their goals.</p>
+                <a href="{% url 'history_html' %}" class="btn primary-btn">Read Our History <i
+                        class="bi bi-arrow-right"></i></a>
+            </div>
         </div>
-    </section>
+    </div>
+</section>
+        
+<!-- Subject Programs -->
+<section class="program-section section-padding" id="programs">
+    <div class="container">
+        <div class="section-heading text-center">
+            <span class="section-tag">WHAT WE OFFER</span>
+            <h2 class="section-title">Our Academic Programs</h2>
+            <p>Explore our learning programs designed for student success.</p>
+        </div>
+        <div class="row g-4">
 
-    <!-- School History -->
-    <section class="history-section section-padding" id="history">
-        <div class="container">
-            <div class="row align-items-center g-5">
-                <div class="col-lg-6">
-                    <div class="history-image" data-anim="from-left">
-                        <img src="./img/b4.jpg" alt="School History">
-                        <div class="experience-box">
-                            <h2>25+</h2>
-                            <p>Years of Excellence</p>
-                        </div>
-                    </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="program-card h-100">
+                    <div class="program-icon"><i class="bi bi-book"></i></div>
+                    <h4>Bangla</h4>
+                    <p>Develop language skills, reading and creative writing.</p>
+                    <a href="#">Learn More <i class="bi bi-arrow-right"></i></a>
+                    
                 </div>
-                <div class="col-lg-6" data-anim="from-right">
-                    <span class="section-tag">ABOUT OUR SCHOOL</span>
-                    <h2 class="section-title">Welcome To Green Valley School</h2>
-                    <p>Green Valley School is committed to providing quality education and building a strong foundation
-                        for every
-                        student. Our goal is to develop knowledgeable, creative and responsible citizens.</p>
-                    <p>We believe that every student has the potential to succeed. Our experienced teachers and
-                        supportive
-                        environment help students discover their abilities and reach their goals.</p>
-                    <a href="#" class="btn primary-btn">Read Our History <i class="bi bi-arrow-right"></i></a>
+            </div>
+
+
+
+
+            <div class="col-md-6 col-lg-3">
+                <div class="program-card h-100">
+                    <div class="program-icon"><i class="bi bi-translate"></i></div>
+                    <h4>English</h4>
+                    <p>Improve communication, grammar and language skills.</p>
+                    <a href="#">Learn More <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="program-card h-100">
+                    <div class="program-icon"><i class="bi bi-rocket-takeoff"></i></div>
+                    <h4>Science</h4>
+                    <p>Explore science through knowledge and practical learning.</p>
+                    <a href="#">Learn More <i class="bi bi-arrow-right"></i></a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="program-card h-100">
+                    <div class="program-icon"><i class="bi bi-palette"></i></div>
+                    <h4>Arts</h4>
+                    <p>Encourage creativity, imagination and critical thinking.</p>
+                    <a href="#">Learn More <i class="bi bi-arrow-right"></i></a>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Academic Programs -->
-    <section class="program-section section-padding" id="programs">
-        <div class="container">
-            <div class="section-heading text-center">
-                <span class="section-tag">WHAT WE OFFER</span>
-                <h2 class="section-title">Our Academic Programs</h2>
-                <p>Explore our learning programs designed for student success.</p>
-            </div>
-            <div class="row g-4">
-                <div class="col-md-6 col-lg-3">
-                    <div class="program-card">
-                        <div class="program-icon"><i class="bi bi-book"></i></div>
-                        <h4>Bangla</h4>
-                        <p>Develop language skills, reading and creative writing.</p><a href="#">Learn More <i
-                                class="bi bi-arrow-right"></i></a>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="program-card">
-                        <div class="program-icon"><i class="bi bi-translate"></i></div>
-                        <h4>English</h4>
-                        <p>Improve communication, grammar and language skills.</p><a href="#">Learn More <i
-                                class="bi bi-arrow-right"></i></a>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="program-card">
-                        <div class="program-icon"><i class="bi bi-rocket-takeoff"></i></div>
-                        <h4>Science</h4>
-                        <p>Explore science through knowledge and practical learning.</p><a href="#">Learn More <i
-                                class="bi bi-arrow-right"></i></a>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="program-card">
-                        <div class="program-icon"><i class="bi bi-palette"></i></div>
-                        <h4>Arts</h4>
-                        <p>Encourage creativity, imagination and critical thinking.</p><a href="#">Learn More <i
-                                class="bi bi-arrow-right"></i></a>
-                    </div>
-                </div>
-            </div>
+<!-- Curriculum -->
+<section class="py-5" id="academic-programs" style="background:#f5f8fc;">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge rounded-pill px-3 py-2 mb-3" style="background:#fff3cd;color:#997404;">CURRICULUM</span>
+            <h2 class="fw-bold display-6 mb-3" style="color:#172b4d;">Academic Sections</h2>
+            <div class="title-line mx-auto rounded-pill" style="width:60px;height:4px;background:#0d6efd;"></div>
         </div>
-    </section>
-
-    <!-- Teachers -->
-    <section class="teachers-section section-padding" id="teachers">
-        <div class="container">
-            <div class="section-heading text-center">
-                <span class="section-tag">OUR FACULTY</span>
-                <h2 class="section-title">Meet Our Teachers</h2>
-                <p>Learn from our dedicated and experienced teachers.</p>
+        <div class="row g-4">
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="card border-0 rounded-4 h-100 p-3 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-center rounded-4 mb-4"
+                            style="width:60px;height:60px;background:#e7f1ff;color:#0d6efd;font-size:26px;">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h5 class="fw-bold" style="color:#172b4d;">Primary Section</h5>
+                        <p class="text-secondary small mb-0" style="line-height:1.8;">Building foundational learning
+                            and moral values for young minds.</p>
+                    </div>
+                </div>
             </div>
-            <div class="row g-4">
-                <div class="col-md-6 col-lg-3">
-                    <div class="teacher-card"><img src="./img/t1.jpg" alt="Teacher">
-                        <div class="teacher-info">
-                            <h5>Teacher Name</h5>
-                            <p>Head Teacher</p>
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="card border-0 rounded-4 h-100 p-3 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-center rounded-4 mb-4"
+                            style="width:60px;height:60px;background:#d1e7dd;color:#198754;font-size:26px;">
+                            <i class="fas fa-book-reader"></i>
                         </div>
+                        <h5 class="fw-bold" style="color:#172b4d;">Secondary Section</h5>
+                        <p class="text-secondary small mb-0" style="line-height:1.8;">Comprehensive education
+                            preparing students for board excellence.</p>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="teacher-card"><img src="./img/t1.jpg" alt="Teacher">
-                        <div class="teacher-info">
-                            <h5>Teacher Name</h5>
-                            <p>English Teacher</p>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="card border-0 rounded-4 h-100 p-3 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-center rounded-4 mb-4"
+                            style="width:60px;height:60px;background:#fff3cd;color:#d69e00;font-size:26px;">
+                            <i class="fas fa-flask"></i>
                         </div>
+                        <h5 class="fw-bold" style="color:#172b4d;">Science &amp; Tech</h5>
+                        <p class="text-secondary small mb-0" style="line-height:1.8;">Advanced practical
+                            laboratories and modern technical training.</p>
                     </div>
                 </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="teacher-card"><img src="./img/t1.jpg" alt="Teacher">
-                        <div class="teacher-info">
-                            <h5>Teacher Name</h5>
-                            <p>Science Teacher</p>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="card border-0 rounded-4 h-100 p-3 shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-center rounded-4 mb-4"
+                            style="width:60px;height:60px;background:#f8d7da;color:#dc3545;font-size:26px;">
+                            <i class="fas fa-laptop-code"></i>
                         </div>
-                    </div>
-                </div>
-                <div class="col-md-6 col-lg-3">
-                    <div class="teacher-card"><img src="./img/t1.jpg" alt="Teacher">
-                        <div class="teacher-info">
-                            <h5>Teacher Name</h5>
-                            <p>Mathematics Teacher</p>
-                        </div>
+                        <h5 class="fw-bold" style="color:#172b4d;">ICT Education</h5>
+                        <p class="text-secondary small mb-0" style="line-height:1.8;">Developing digital skills,
+                            computer knowledge and creativity.</p>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Curriculum -->
-    <section class="py-2" id="academic-programs" style="background:#f5f8fc;">
-        <div class="container">
-            <div class="text-center mb-5">
-                <span class="badge rounded-pill px-3 py-2 mb-3"
-                    style="background:#fff3cd;color:#997404;">CURRICULUM</span>
-                <h2 class="fw-bold display-6 mb-3" style="color:#172b4d;">Academic Programs</h2>
-                <div class="title-line mx-auto rounded-pill" style="width:60px;height:4px;background:#0d6efd;"></div>
+<!-- Our Teachers -->
+<section class="py-5 bg-white" id="teachers">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge rounded-pill px-3 py-2 mb-3" style="background:#cff4fc;color:#087990;">FACULTY</span>
+            <h2 class="fw-bold display-6 mb-3" style="color:#172b4d;">Our Teachers</h2>
+            <div class="title-line mx-auto rounded-pill" style="width:60px;height:4px;background:#0d6efd;"></div>
+        </div>
+        <div class="row g-4">
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="card border-0 rounded-4 h-100 p-3 text-center shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-center rounded-circle mx-auto mb-4"
+                            style="width:95px;height:95px;background:#e7f1ff;color:#0d6efd;font-size:38px;">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <h5 class="fw-bold" style="color:#172b4d;">Mathematics Teacher</h5>
+                        <p class="text-secondary small mb-0">Mathematics Department</p>
+                    </div>
+                </div>
             </div>
-            <div class="row g-4">
-                <div class="col-12 col-sm-6 col-lg-3">
-                    <div class="card border-0 rounded-4 h-100 p-3 shadow-lg"
-                        style="box-shadow:0 8px 25px rgba(0,0,0,.06);">
-                        <div class="card-body">
-                            <div class="d-flex align-items-center justify-content-center rounded-4 mb-4"
-                                style="width:60px;height:60px;background:#e7f1ff;color:#0d6efd;font-size:26px;"><i
-                                    class="fas fa-graduation-cap"></i></div>
-                            <h5 class="fw-bold" style="color:#172b4d;">Primary Section</h5>
-                            <p class="text-secondary small mb-0" style="line-height:1.8;">Building foundational learning
-                                and moral
-                                values for young minds.</p>
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="card border-0 rounded-4 h-100 p-3 text-center shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-center rounded-circle mx-auto mb-4"
+                            style="width:95px;height:95px;background:#d1e7dd;color:#198754;font-size:38px;">
+                            <i class="fas fa-user-tie"></i>
                         </div>
+                        <h5 class="fw-bold" style="color:#172b4d;">English Teacher</h5>
+                        <p class="text-secondary small mb-0">English Department</p>
                     </div>
                 </div>
-                <div class="col-12 col-sm-6 col-lg-3">
-                    <div class="card border-0 rounded-4 h-100 p-3 shadow-lg"
-                        style="box-shadow:0 8px 25px rgba(0,0,0,.06);">
-                        <div class="card-body">
-                            <div class="d-flex align-items-center justify-content-center rounded-4 mb-4"
-                                style="width:60px;height:60px;background:#d1e7dd;color:#198754;font-size:26px;"><i
-                                    class="fas fa-book-reader"></i></div>
-                            <h5 class="fw-bold" style="color:#172b4d;">Secondary Section</h5>
-                            <p class="text-secondary small mb-0" style="line-height:1.8;">Comprehensive education
-                                preparing students
-                                for board excellence.</p>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="card border-0 rounded-4 h-100 p-3 text-center shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-center rounded-circle mx-auto mb-4"
+                            style="width:95px;height:95px;background:#fff3cd;color:#d69e00;font-size:38px;">
+                            <i class="fas fa-user-tie"></i>
                         </div>
+                        <h5 class="fw-bold" style="color:#172b4d;">Bangla Teacher</h5>
+                        <p class="text-secondary small mb-0">Bangla Department</p>
                     </div>
                 </div>
-                <div class="col-12 col-sm-6 col-lg-3">
-                    <div class="card border-0 rounded-4 h-100 p-3 shadow-lg"
-                        style="box-shadow:0 8px 25px rgba(0,0,0,.06);">
-                        <div class="card-body">
-                            <div class="d-flex align-items-center justify-content-center rounded-4 mb-4"
-                                style="width:60px;height:60px;background:#fff3cd;color:#d69e00;font-size:26px;"><i
-                                    class="fas fa-flask"></i></div>
-                            <h5 class="fw-bold" style="color:#172b4d;">Science &amp; Tech</h5>
-                            <p class="text-secondary small mb-0" style="line-height:1.8;">Advanced practical
-                                laboratories and modern
-                                technical training.</p>
+            </div>
+            <div class="col-12 col-sm-6 col-lg-3">
+                <div class="card border-0 rounded-4 h-100 p-3 text-center shadow-sm">
+                    <div class="card-body">
+                        <div class="d-flex align-items-center justify-content-center rounded-circle mx-auto mb-4"
+                            style="width:95px;height:95px;background:#f8d7da;color:#dc3545;font-size:38px;">
+                            <i class="fas fa-user-tie"></i>
                         </div>
-                    </div>
-                </div>
-                <div class="col-12 col-sm-6 col-lg-3">
-                    <div class="card border-0 rounded-4 h-100 p-3 shadow-lg"
-                        style="box-shadow:0 8px 25px rgba(0,0,0,.06);">
-                        <div class="card-body">
-                            <div class="d-flex align-items-center justify-content-center rounded-4 mb-4"
-                                style="width:60px;height:60px;background:#f8d7da;color:#dc3545;font-size:26px;"><i
-                                    class="fas fa-laptop-code"></i></div>
-                            <h5 class="fw-bold" style="color:#172b4d;">ICT Education</h5>
-                            <p class="text-secondary small mb-0" style="line-height:1.8;">Developing digital skills,
-                                computer
-                                knowledge and creativity.</p>
-                        </div>
+                        <h5 class="fw-bold" style="color:#172b4d;">Science Teacher</h5>
+                        <p class="text-secondary small mb-0">Science Department</p>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
-
-    <!-- Our Teachers -->
-    <section class="py-5 bg-white">
-        <div class="container">
-            <div class="text-center mb-5">
-                <span class="badge rounded-pill px-3 py-2 mb-3" style="background:#cff4fc;color:#087990;">FACULTY</span>
-                <h2 class="fw-bold display-6 mb-3" style="color:#172b4d;">Our Teachers</h2>
-                <div class="title-line mx-auto rounded-pill" style="width:60px;height:4px;background:#0d6efd;"></div>
-            </div>
-            <div class="row g-4">
-                <div class="col-12 col-sm-6 col-lg-3">
-                    <div class="card border-0 rounded-4 h-100 p-3 text-center shadow-lg"
-                        style="box-shadow:0 8px 25px rgba(0,0,0,.06);">
-                        <div class="card-body">
-                            <div class="d-flex align-items-center justify-content-center rounded-circle mx-auto mb-4"
-                                style="width:95px;height:95px;background:#e7f1ff;color:#0d6efd;font-size:38px;"><i
-                                    class="fas fa-user-tie"></i></div>
-                            <h5 class="fw-bold" style="color:#172b4d;">Mathematics Teacher</h5>
-                            <p class="text-secondary small mb-0">Mathematics Department</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-sm-6 col-lg-3">
-                    <div class="card border-0 rounded-4 h-100 p-3 text-center shadow-lg"
-                        style="box-shadow:0 8px 25px rgba(0,0,0,.06);">
-                        <div class="card-body">
-                            <div class="d-flex align-items-center justify-content-center rounded-circle mx-auto mb-4"
-                                style="width:95px;height:95px;background:#d1e7dd;color:#198754;font-size:38px;"><i
-                                    class="fas fa-user-tie"></i></div>
-                            <h5 class="fw-bold" style="color:#172b4d;">English Teacher</h5>
-                            <p class="text-secondary small mb-0">English Department</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-sm-6 col-lg-3">
-                    <div class="card border-0 rounded-4 h-100 p-3 text-center shadow-lg"
-                        style="box-shadow:0 8px 25px rgba(0,0,0,.06);">
-                        <div class="card-body">
-                            <div class="d-flex align-items-center justify-content-center rounded-circle mx-auto mb-4"
-                                style="width:95px;height:95px;background:#fff3cd;color:#d69e00;font-size:38px;"><i
-                                    class="fas fa-user-tie"></i></div>
-                            <h5 class="fw-bold" style="color:#172b4d;">Bangla Teacher</h5>
-                            <p class="text-secondary small mb-0">Bangla Department</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-12 col-sm-6 col-lg-3">
-                    <div class="card border-0 rounded-4 h-100 p-3 text-center shadow-lg"
-                        style="box-shadow:0 8px 25px rgba(0,0,0,.06);">
-                        <div class="card-body">
-                            <div class="d-flex align-items-center justify-content-center rounded-circle mx-auto mb-4"
-                                style="width:95px;height:95px;background:#f8d7da;color:#dc3545;font-size:38px;"><i
-                                    class="fas fa-user-tie"></i></div>
-                            <h5 class="fw-bold" style="color:#172b4d;">Science Teacher</h5>
-                            <p class="text-secondary small mb-0">Science Department</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="text-center mt-5"><a href="teacher.html"
-                    class="btn btn-dark rounded-pill px-5 py-3 fw-semibold shadow-sm">View All Teachers <i
-                        class="fas fa-arrow-right ms-2"></i></a></div>
+        <div class="text-center mt-5">
+            <a href="{% url 'teacher_html' %}" class="btn btn-dark rounded-pill px-5 py-3 fw-semibold shadow-sm">
+                View All Teachers <i class="fas fa-arrow-right ms-2"></i>
+            </a>
         </div>
-    </section>
+    </div>
+</section>
 
-    <!-- Notices -->
-    <section class="py-5" style="background:linear-gradient(135deg,#f0f7ff,#f8fbff);">
-        <div class="container">
-            <div class="text-center mb-5">
-                <span class="badge rounded-pill px-3 py-2 mb-3"
-                    style="background:#fee2e2;color:#dc2626;font-size:12px;letter-spacing:1px;"><i
-                        class="fas fa-bullhorn me-1"></i> SCHOOL UPDATES</span>
-                <h2 class="fw-bold display-6 mb-2" style="color:#172554;">Latest Notices &amp; Announcements</h2>
-                <p class="text-secondary mb-3">Stay informed with our latest school news and announcements.</p>
-                <div class="title-line mx-auto rounded-pill"
-                    style="width:65px;height:4px;background:linear-gradient(90deg,#2563eb,#06b6d4);"></div>
-            </div>
-            <div class="row justify-content-center">
-                <div class="col-lg-9">
-                    <div class="card border-0 rounded-4 p-3 p-md-4"
-                        style="background:#fff;box-shadow:0 12px 40px rgba(15,23,42,.08);">
-                        <div class="d-flex justify-content-between align-items-center mb-4">
-                            <h5 class="fw-bold mb-0" style="color:#172554;"><i class="fas fa-bell me-2"
-                                    style="color:#2563eb;"></i>Recent Notices</h5>
-                            <span class="badge rounded-pill px-3 py-2" style="background:#dcfce7;color:#15803d;">04 New
-                                Updates</span>
-                        </div>
-                        <ul class="list-unstyled mb-0">
-                            <li class="notice-item d-flex align-items-start gap-3 p-3 mb-3 rounded-3 shadow-lg"
-                                style="background:#f8fafc;border-left:4px solid #f59e0b;">
-                                <div class="text-center rounded-3 px-3 py-2 flex-shrink-0"
-                                    style="background:#fef3c7;color:#b45309;min-width:75px;"><i
-                                        class="fas fa-calendar-alt d-block mb-1"></i><strong>25 Oct</strong></div>
-                                <div>
-                                    <h6 class="fw-bold mb-2" style="color:#172554;">Annual Sports Day Registration</h6>
-                                    <p class="text-secondary small mb-0">Annual sports day registration is open for all
-                                        enthusiastic
-                                        students.</p>
-                                </div>
-                            </li>
-                            <li class="notice-item d-flex align-items-start gap-3 p-3 mb-3 rounded-3 shadow-lg"
-                                style="background:#f8fafc;border-left:4px solid #2563eb;">
-                                <div class="text-center rounded-3 px-3 py-2 flex-shrink-0"
-                                    style="background:#dbeafe;color:#1d4ed8;min-width:75px;"><i
-                                        class="fas fa-calendar-alt d-block mb-1"></i><strong>01 Nov</strong></div>
-                                <div>
-                                    <h6 class="fw-bold mb-2" style="color:#172554;">Examination Routine Published</h6>
-                                    <p class="text-secondary small mb-0">Half-yearly examination schedule has been
-                                        officially released.
-                                    </p>
-                                </div>
-                            </li>
-                            <li class="notice-item d-flex align-items-start gap-3 p-3 mb-3 rounded-3 shadow-lg"
-                                style="background:#f8fafc;border-left:4px solid #16a34a;">
-                                <div class="text-center rounded-3 px-3 py-2 flex-shrink-0"
-                                    style="background:#dcfce7;color:#15803d;min-width:75px;"><i
-                                        class="fas fa-calendar-alt d-block mb-1"></i><strong>15 Nov</strong></div>
-                                <div>
-                                    <h6 class="fw-bold mb-2" style="color:#172554;">Parent-Teacher Meeting</h6>
-                                    <p class="text-secondary small mb-0">Scheduled at 10:00 AM sharp in the school
-                                        auditorium.</p>
-                                </div>
-                            </li>
-                            <li class="notice-item d-flex align-items-start gap-3 p-3 rounded-3 shadow-lg"
-                                style="background:#f8fafc;border-left:4px solid #9333ea;">
-                                <div class="text-center rounded-3 px-3 py-2 flex-shrink-0"
-                                    style="background:#f3e8ff;color:#7e22ce;min-width:75px;"><i
-                                        class="fas fa-calendar-alt d-block mb-1"></i><strong>20 Dec</strong></div>
-                                <div>
-                                    <h6 class="fw-bold mb-2" style="color:#172554;">Winter Vacation Begins</h6>
-                                    <p class="text-secondary small mb-0">School will remain closed for winter vacation
-                                        starting today.</p>
-                                </div>
-                            </li>
-                        </ul>
-                        <div class="text-center mt-4"><a href="#"
-                                class="btn rounded-pill px-4 py-2 fw-semibold text-white"
-                                style="background:linear-gradient(135deg,#2563eb,#1d4ed8);border:none;">View All Notices
-                                <i class="fas fa-arrow-right ms-2"></i></a></div>
-                    </div>
-                </div>
-            </div>
+<!-- Notices -->
+<section class="py-5" style="background:linear-gradient(135deg,#f0f7ff,#f8fbff);">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="badge rounded-pill px-3 py-2 mb-3"
+                style="background:#fee2e2;color:#dc2626;font-size:12px;letter-spacing:1px;">
+                <i class="fas fa-bullhorn me-1"></i> SCHOOL UPDATES
+            </span>
+            <h2 class="fw-bold display-6 mb-2" style="color:#172554;">Latest Notices &amp; Announcements</h2>
+            <p class="text-secondary mb-3">Stay informed with our latest school news and announcements.</p>
+            <div class="title-line mx-auto rounded-pill"
+                style="width:65px;height:4px;background:linear-gradient(90deg,#2563eb,#06b6d4);"></div>
         </div>
-    </section>
-
-    <footer class="footer pt-5 pb-3">
-        <div class="container">
-            <div class="row g-4 pb-4">
-                <div class="col-12 col-md-6 col-lg-3 col-6 text-center">
-                    <h5><i class="fa-solid fa-graduation-cap me-2"></i>Green Valley School</h5>
-                    <p class="small mt-3">Established in 1985, Green Valley School is dedicated to nurturing knowledge,
-                        integrity,
-                        creativity, and responsible leadership.</p>
-                    <div class="footer-social d-flex gap-2 mt-3 col-6 mx-auto">
-                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-                        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-                        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <div class="card border-0 rounded-4 p-3 p-md-4"
+                    style="background:#fff;box-shadow:0 12px 40px rgba(15,23,42,.08);">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h5 class="fw-bold mb-0" style="color:#172554;">
+                            <i class="fas fa-bell me-2" style="color:#2563eb;"></i>Recent Notices
+                        </h5>
+                        <span class="badge rounded-pill px-3 py-2" style="background:#dcfce7;color:#15803d;">
+                            {{ notices|length|stringformat:"02d" }} New Updates
+                        </span>
                     </div>
-                </div>
-                <div class="col-12 col-sm-6 col-lg-3 text-center">
-                    <h5>Academic Resources</h5>
-                    <ul class="list-unstyled small mt-3">
-                        <li><a href="#"><i class="fa-solid fa-angle-right me-2"></i>Notice Board</a></li>
-                        <li><a href="#"><i class="fa-solid fa-angle-right me-2"></i>Academic Calendar</a></li>
-                        <li><a href="#"><i class="fa-solid fa-angle-right me-2"></i>Online Admission</a></li>
-                        <li><a href="result.html"><i class="fa-solid fa-angle-right me-2"></i>Examination Results</a>
+
+                    {% if notices %}
+                    <ul class="list-unstyled mb-0">
+                        {% for notice in notices %}
+                        {% cycle '#f59e0b' '#2563eb' '#16a34a' '#9333ea' as border_color silent %}
+                        {% cycle '#fef3c7' '#dbeafe' '#dcfce7' '#f3e8ff' as badge_bg silent %}
+                        {% cycle '#b45309' '#1d4ed8' '#15803d' '#7e22ce' as badge_color silent %}
+
+                        <li class="notice-item d-flex align-items-start gap-3 p-3 {% if not forloop.last %}mb-3{% endif %} rounded-3 shadow-sm"
+                            style="background:#f8fafc;border-left:4px solid {{ border_color }};">
+                            <div class="text-center rounded-3 px-3 py-2 flex-shrink-0"
+                                style="background:{{ badge_bg }};color:{{ badge_color }};min-width:75px;">
+                                <i class="fas fa-calendar-alt d-block mb-1"></i>
+                                <strong>{{ notice.date|date:"d M" }}</strong>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-2" style="color:#172554;">{{ notice.title }}</h6>
+                                <p class="text-secondary small mb-0">{{ notice.description|linebreaksbr }}</p>
+                            </div>
                         </li>
-                        <li><a href="#"><i class="fa-solid fa-angle-right me-2"></i>Class Routine &amp; Syllabus</a>
-                        </li>
+                        {% endfor %}
                     </ul>
-                </div>
-                <div class="col-12 col-sm-6 col-lg-3 col-6 text-center">
-                    <h5>Quick Portals</h5>
-                    <ul class="list-unstyled small mt-3">
-                        <li><a href="#"><i class="fa-solid fa-user-graduate me-2"></i>Student Portal</a></li>
-                        <li><a href="#"><i class="fa-solid fa-chalkboard-user me-2"></i>Teacher Portal</a></li>
-                        <li><a href="#"><i class="fa-solid fa-users me-2"></i>Parent Portal</a></li>
-                    </ul>
-                    <h6 class="text-white fw-bold mt-4">Office Hours</h6>
-                    <p class="small mb-1">Sunday – Thursday: 8:00 AM – 3:00 PM</p>
-                    <p class="small mb-0 office-closed">Closed Friday &amp; Saturday</p>
-                </div>
-                <div class="col-12 col-sm-6 col-lg-3 text-center">
-                    <h5>Get in Touch</h5>
-                    <ul class="list-unstyled small mt-3">
-                        <li class="d-flex justify-content-center gap-3 mb-3"><i
-                                class="fa-solid fa-location-dot"></i><span>Dhanmondi
-                                27, Dhaka</span></li>
-                        <li class="d-flex justify-content-center gap-3 mb-3"><i class="fa-solid fa-phone"></i><span>+880
-                                1700-000000</span></li>
-                        <li class="d-flex justify-content-center gap-3 mb-3"><i
-                                class="fa-regular fa-envelope"></i><span>info@school.edu.bd</span></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom pt-3">
-                <div class="row align-items-center gy-3">
-                    <div class="col-12 col-md-6 text-center text-md-start"><small>© 2026 Green Valley School. All rights
-                            reserved.</small></div>
-                    <div class="col-12 col-md-6 text-center text-md-end small"><a href="#" class="me-3">Privacy
-                            Policy</a><a href="#" class="me-3">Terms of Service</a><a href="#">Sitemap</a></div>
+                    {% else %}
+                    <div class="alert alert-info text-center rounded-4 py-3 mb-0">
+                        No notices available right now.
+                    </div>
+                    {% endif %}
+
+                    <div class="text-center mt-4">
+                        <a href="{% url 'notices_html' %}" class="btn rounded-pill px-4 py-2 fw-semibold text-white"
+                            style="background:linear-gradient(135deg,#2563eb,#1d4ed8);border:none;">
+                            View All Notices <i class="fas fa-arrow-right ms-2"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
-    </footer>
+    </div>
+</section>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="./js/main.js"></script>
-    <script>
-        (function () {
-            const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-            if (reduce || !("IntersectionObserver" in window)) return;
-
-            const mark = (el, cls, delay) => { el.classList.add("reveal"); if (cls) el.classList.add(cls); if (delay) el.style.setProperty("--d", delay + "s"); };
-
-            // Elements with data-anim (history image / text)
-            document.querySelectorAll("[data-anim]").forEach(el => mark(el, el.dataset.anim));
-
-            // Section headings
-            document.querySelectorAll(".section-heading, section .text-center.mb-5").forEach(el => mark(el));
-
-            // Card rows: zoom in one after another
-            document.querySelectorAll(".program-section .row > div, .teachers-section .row > div, #academic-programs .row > div, section.bg-white .row > div").forEach(col => {
-                const i = [...col.parentElement.children].indexOf(col);
-                mark(col, "zoom", i * 0.12);
-            });
-
-            // Notice card and its list items
-            document.querySelectorAll(".notice-item").forEach((li, i) => mark(li, "from-left", i * 0.12));
-            document.querySelectorAll("section.py-5 .col-lg-9 > .card").forEach(el => mark(el));
-
-            // Footer columns
-            document.querySelectorAll(".footer .row.g-4 > div").forEach((col, i) => mark(col, null, i * 0.1));
-
-            const io = new IntersectionObserver((entries, obs) => {
-                entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("show"); obs.unobserve(e.target); } });
-            }, { threshold: .15 });
-            document.querySelectorAll(".reveal, .title-line").forEach(el => io.observe(el));
-
-            // Hero counters count up once on load
-            document.querySelectorAll("[data-count]").forEach(el => {
-                const target = +el.dataset.count, suffix = el.dataset.suffix || "", start = performance.now(), dur = 1600;
-                el.textContent = "0" + suffix;
-                (function tick(now) {
-                    const p = Math.min((now - start) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
-                    el.textContent = Math.round(target * eased) + suffix;
-                    if (p < 1) requestAnimationFrame(tick);
-                })(start);
-            });
-        })();
-    </script>
-
-    <!-- Hero text synced with carousel slides -->
-    <script>
-        (function () {
-            const carouselEl = document.getElementById("schoolCarousel");
-            const wrap = document.getElementById("heroText");
-            if (!carouselEl || !wrap) return;
-
-            const h1 = wrap.querySelector("h1");
-            const p = wrap.querySelector("p");
-
-            // প্রতিটি স্লাইডের জন্য আলাদা লেখা (ছবির ক্রম অনুযায়ী)
-            const slides = [
-                {
-                    title: 'Building A Better <span>Future Together</span>',
-                    text: 'We provide quality education and a friendly learning environment to help students achieve their dreams.'
-                },
-                {
-                    title: 'Learning With <span>Joy &amp; Activities</span>',
-                    text: 'Co-curricular activities, sports and cultural programs make every school day exciting.'
-                },
-                {
-                    title: 'Shaping Bright <span>Young Minds</span>',
-                    text: 'Our dedicated teachers guide every student to discover their talent and potential.'
-                },
-                {
-                    title: 'A Modern <span>Learning Campus</span>',
-                    text: 'A safe, clean and well-equipped campus designed for focused and happy learning.'
-                },
-                {
-                    title: 'Growing As <span>Responsible Citizens</span>',
-                    text: 'We nurture honesty, creativity and leadership to build a better tomorrow.'
-                }
-            ];
-
-            let timer;
-
-            carouselEl.addEventListener("slide.bs.carousel", function (e) {
-                const data = slides[e.to];
-                if (!data) return;
-
-                // next হলে লেখা বামে যাবে, prev হলে ডানে
-                const dir = e.direction === "left" ? 1 : -1;
-                wrap.style.setProperty("--dir", dir);
-
-                clearTimeout(timer);
-
-                // 1) পুরনো লেখা স্লাইড করে বেরিয়ে যাবে
-                [h1, p].forEach(el => {
-                    el.classList.remove("is-in");
-                    el.classList.add("is-out");
-                });
-
-                // 2) লেখা বদলে নতুন লেখা স্লাইড করে ঢুকবে
-                timer = setTimeout(function () {
-                    h1.innerHTML = data.title;
-                    p.textContent = data.text;
-                    [h1, p].forEach(el => {
-                        el.classList.remove("is-out");
-                        void el.offsetWidth;           // animation restart
-                        el.classList.add("is-in");
-                    });
-                }, 450);
-            });
-        })();
-    </script>
-</body>
-
-</html>
+{% endblock content %}

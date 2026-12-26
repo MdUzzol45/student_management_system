@@ -2142,3 +2142,662 @@ a {
 .text-teal {
     color: #0d9488;
 }
+
+
+
+
+/* ------index.html start---- Animations (added on top of css/style.css) ---------- */
+html {
+    scroll-behavior: smooth
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(28px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0)
+    }
+
+    50% {
+        transform: translateY(-10px)
+    }
+}
+
+@keyframes kenburns {
+    from {
+        transform: scale(1)
+    }
+
+    to {
+        transform: scale(1.08)
+    }
+}
+
+@keyframes grow {
+    from {
+        transform: scaleX(0)
+    }
+
+    to {
+        transform: scaleX(1)
+    }
+}
+
+/* Hero: plays once on page load */
+.hero-section .col-lg-5>* {
+    animation: fadeUp .8s cubic-bezier(.2, .7, .2, 1) both
+}
+
+.hero-section .col-lg-5>:nth-child(1) {
+    animation-delay: .05s
+}
+
+.hero-section .col-lg-5>:nth-child(2) {
+    animation-delay: .2s
+}
+
+.hero-section .col-lg-5>:nth-child(3) {
+    animation-delay: .35s
+}
+
+.hero-section .col-lg-5>:nth-child(4) {
+    animation-delay: .5s
+}
+
+.hero-section .col-lg-5>:nth-child(5) {
+    animation-delay: .65s
+}
+
+.hero-carousel {
+    animation: fadeUp 1s .3s cubic-bezier(.2, .7, .2, 1) both;
+    overflow: hidden
+}
+
+.hero-carousel .carousel-item.active img {
+    animation: kenburns 7s ease-out forwards
+}
+
+.experience-box {
+    animation: float 4s ease-in-out infinite
+}
+
+/* Hero text slide animation (synced with carousel) */
+@keyframes textOut {
+    to {
+        opacity: 0;
+        transform: translateX(calc(var(--dir, 1) * -60px))
+    }
+}
+
+@keyframes textIn {
+    from {
+        opacity: 0;
+        transform: translateX(calc(var(--dir, 1) * 60px))
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+.hero-text-wrap {
+    overflow: hidden;
+    padding: 4px 0
+}
+
+.hero-slide-text {
+    will-change: transform, opacity
+}
+
+.hero-text-wrap .hero-slide-text.is-out {
+    animation: textOut .45s ease-in forwards;
+}
+
+.hero-text-wrap .hero-slide-text.is-in {
+    animation: textIn .7s cubic-bezier(.2, .7, .2, 1) both;
+}
+
+.hero-text-wrap p.hero-slide-text.is-in {
+    animation-delay: .12s
+}
+
+/* Scroll reveal (class added by JS so nothing is hidden if JS fails) */
+.reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1);
+    transition-delay: var(--d, 0s)
+}
+
+.reveal.from-left {
+    transform: translateX(-40px)
+}
+
+.reveal.from-right {
+    transform: translateX(40px)
+}
+
+.reveal.zoom {
+    transform: scale(.92) translateY(18px)
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: none
+}
+
+/* Heading lines draw themselves */
+.title-line {
+    transform: scaleX(0);
+    transform-origin: center
+}
+
+.title-line.show {
+    animation: grow .7s .3s ease forwards
+}
+
+/* Hover effects */
+.program-card,
+.teacher-card,
+.card.shadow-lg {
+    transition: transform .3s ease, box-shadow .3s ease
+}
+
+.program-card:hover,
+.teacher-card:hover,
+.card.shadow-lg.reveal.show:hover {
+    transform: translateY(-8px)
+}
+
+.program-icon {
+    transition: transform .4s ease
+}
+
+.program-card:hover .program-icon {
+    transform: rotate(-8deg) scale(1.12)
+}
+
+.program-card a i,
+.btn i {
+    display: inline-block;
+    transition: transform .25s ease
+}
+
+.program-card a:hover i,
+.btn:hover i {
+    transform: translateX(5px)
+}
+
+.teacher-card img {
+    transition: transform .5s ease
+}
+
+.teacher-card:hover img {
+    transform: scale(1.06)
+}
+
+.history-image img {
+    transition: transform .5s ease
+}
+
+.history-image:hover img {
+    transform: scale(1.03)
+}
+
+.notice-item {
+    transition: transform .3s ease, box-shadow .3s ease
+}
+
+.notice-item:hover {
+    transform: translateX(8px)
+}
+
+.footer li a {
+    transition: padding-left .2s ease, color .2s ease
+}
+
+.footer li a:hover {
+    padding-left: 4px
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important
+    }
+
+    .reveal,
+    .title-line {
+        opacity: 1 !important;
+        transform: none !important
+    }
+}
+/* end */
+
+
+
+
+
+
+
+:root {
+--primary-navy: #0f172a;
+--accent-gold: #f59e0b;
+--accent-teal: #14b8a6;
+/* ★ বডির রঙ এখান থেকে বদলান */
+--body-bg-top: #e8f0f7;
+--body-bg-bottom: #f4f9fb;
+--list-section-bg: #dce8f1;
+/* ★ স্লাইডারের রঙ এখান থেকে বদলান */
+--slider-from: #0f3d4c;
+--slider-to: #0d9488;
+}
+
+body {
+font-family: 'Outfit', sans-serif;
+background: linear-gradient(180deg, var(--body-bg-top) 0%, var(--body-bg-bottom) 100%);
+background-attachment: fixed;
+color: #334155;
+overflow-x: hidden;
+}
+
+/* Smooth Reveal Animation base */
+.reveal {
+opacity: 0;
+transform: translateY(30px);
+transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal.active {
+opacity: 1;
+transform: translateY(0);
+}
+
+/* Premium Banner Section */
+.student-banner {
+position: relative;
+background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+color: #ffffff;
+padding: 90px 0;
+overflow: hidden;
+border-bottom: 4px solid var(--accent-gold);
+}
+
+.banner-tag {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+background: rgba(245, 158, 11, 0.15);
+color: var(--accent-gold);
+padding: 6px 18px;
+border-radius: 50px;
+font-weight: 600;
+font-size: 0.85rem;
+letter-spacing: 1px;
+margin-bottom: 20px;
+}
+
+.student-banner h1 {
+font-weight: 800;
+font-size: clamp(2rem, 4vw, 3.2rem);
+margin-bottom: 15px;
+}
+
+.student-banner h1 span {
+color: var(--accent-gold);
+}
+
+.student-banner p {
+color: #94a3b8;
+max-width: 600px;
+margin: 0 auto 20px auto;
+font-size: 1.05rem;
+}
+
+.breadcrumb-item a {
+color: var(--accent-gold);
+text-decoration: none;
+}
+
+.breadcrumb-item.active {
+color: #94a3b8;
+}
+
+/* Decorative Circles in Banner */
+.banner-circle {
+position: absolute;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.03);
+pointer-events: none;
+}
+
+.circle-one {
+width: 300px;
+height: 300px;
+top: -100px;
+right: -50px;
+}
+
+.circle-two {
+width: 200px;
+height: 200px;
+bottom: -50px;
+left: -50px;
+}
+
+/* Student list section gets its own tint */
+.student-list-section {
+background: var(--list-section-bg) !important;
+}
+
+/* Section Headings */
+.section-heading {
+margin-bottom: 50px;
+}
+
+.section-subtitle {
+display: inline-block;
+color: #0d9488;
+background: rgba(20, 184, 166, 0.1);
+padding: 5px 15px;
+border-radius: 50px;
+font-size: 0.75rem;
+font-weight: 700;
+letter-spacing: 1.5px;
+margin-bottom: 12px;
+text-transform: uppercase;
+}
+
+.section-heading h2 {
+font-weight: 800;
+color: var(--primary-navy);
+font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+
+.section-heading h2 span {
+color: #0d9488;
+}
+
+.section-heading p {
+color: #64748b;
+max-width: 550px;
+margin: 10px auto 0 auto;
+}
+
+/* Premium Card Hover Effect */
+.card,
+.testimonial-card {
+border: none;
+border-radius: 16px;
+box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+background: #ffffff;
+}
+
+.card:hover,
+.testimonial-card:hover {
+transform: translateY(-8px);
+box-shadow: 0 20px 40px rgba(15, 23, 42, 0.12);
+}
+
+/* ---------- Testimonial slider (new colours) ---------- */
+.testimonial-card {
+padding: 40px;
+max-width: 750px;
+margin: 0 auto;
+text-align: center;
+background: linear-gradient(135deg, var(--slider-from) 0%, var(--slider-to) 100%);
+border-top: 4px solid var(--accent-gold);
+box-shadow: 0 18px 45px rgba(13, 148, 136, 0.28);
+}
+
+.testimonial-card:hover {
+box-shadow: 0 24px 55px rgba(13, 148, 136, 0.38);
+}
+
+.quote-icon {
+font-size: 2.5rem;
+color: var(--accent-gold);
+line-height: 1;
+margin-bottom: 15px;
+}
+
+.testimonial-stars {
+color: var(--accent-gold);
+font-size: 1.1rem;
+letter-spacing: 3px;
+margin-bottom: 15px;
+}
+
+.testimonial-card p {
+font-size: 1.15rem;
+font-style: italic;
+color: #e8fbf8;
+margin-bottom: 25px;
+line-height: 1.8;
+}
+
+.testimonial-user {
+display: inline-flex;
+align-items: center;
+gap: 15px;
+text-align: left;
+}
+
+.testimonial-user img {
+width: 60px;
+height: 60px;
+border-radius: 50%;
+object-fit: cover;
+border: 2px solid #fff;
+}
+
+.testimonial-user h5 {
+font-weight: 700;
+color: #fff;
+margin-bottom: 2px;
+font-size: 1.05rem;
+}
+
+.testimonial-user span {
+font-size: 0.85rem;
+color: #bdeee7;
+}
+
+/* Carousel Indicators Customization */
+.carousel-indicators {
+bottom: -45px;
+}
+
+.carousel-indicators [data-bs-target] {
+width: 12px;
+height: 12px;
+border-radius: 50%;
+background-color: #9fb8c4;
+border: none;
+opacity: 1;
+transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.carousel-indicators .active {
+width: 25px;
+border-radius: 10px;
+background-color: #0d9488;
+}
+
+/* ---------- Student details modal ---------- */
+.student-modal .modal-dialog {
+max-width: 780px;
+}
+
+.student-modal .modal-content {
+border: 0;
+border-radius: 24px;
+overflow: hidden;
+box-shadow: 0 30px 80px rgba(15, 23, 42, .4);
+}
+
+.student-modal.fade .modal-dialog {
+transform: translateY(40px) scale(.96);
+transition: transform .4s cubic-bezier(.2, .7, .2, 1);
+}
+
+.student-modal.show .modal-dialog {
+transform: none;
+}
+
+.modal-backdrop.show {
+opacity: .6;
+backdrop-filter: blur(3px);
+}
+
+.sm-photo-col {
+position: relative;
+background: linear-gradient(160deg, var(--slider-from), var(--slider-to));
+}
+
+.sm-photo-col img {
+width: 100%;
+height: 100%;
+min-height: 300px;
+object-fit: cover;
+}
+
+.sm-photo-col::after {
+content: "";
+position: absolute;
+inset: 0;
+background: linear-gradient(0deg, rgba(15, 23, 42, .55), transparent 55%);
+}
+
+.sm-class-tag {
+position: absolute;
+left: 16px;
+bottom: 16px;
+z-index: 1;
+background: var(--accent-gold);
+color: #1e293b;
+font-weight: 700;
+font-size: .8rem;
+padding: .35rem .85rem;
+border-radius: 999px;
+}
+
+.sm-close {
+position: absolute;
+top: 14px;
+right: 14px;
+z-index: 5;
+width: 38px;
+height: 38px;
+border: 0;
+border-radius: 50%;
+background: #eef3f6;
+color: var(--primary-navy);
+display: grid;
+place-items: center;
+transition: all .2s ease;
+}
+
+.sm-close:hover {
+background: var(--primary-navy);
+color: #fff;
+transform: rotate(90deg);
+}
+
+.sm-gpa {
+display: inline-flex;
+align-items: center;
+gap: .4rem;
+background: #fef3c7;
+color: #b45309;
+font-weight: 700;
+font-size: .85rem;
+padding: .3rem .8rem;
+border-radius: 999px;
+}
+
+.sm-info-list {
+list-style: none;
+padding: 0;
+margin: 0;
+}
+
+.sm-info-list li {
+display: flex;
+align-items: center;
+gap: .85rem;
+padding: .6rem 0;
+border-bottom: 1px dashed rgba(15, 23, 42, .1);
+font-size: .92rem;
+}
+
+.sm-info-list li:last-child {
+border-bottom: 0;
+}
+
+.sm-info-list .si-icon {
+width: 36px;
+height: 36px;
+flex-shrink: 0;
+display: grid;
+place-items: center;
+border-radius: 10px;
+background: rgba(20, 184, 166, .12);
+color: #0d9488;
+}
+
+.sm-info-list small {
+display: block;
+color: #7a8794;
+font-size: .72rem;
+line-height: 1.2;
+}
+
+.sm-info-list .val {
+color: var(--primary-navy);
+font-weight: 600;
+}
+
+@media (max-width:767.98px) {
+.sm-photo-col img {
+    min-height: 220px;
+    max-height: 260px;
+}
+
+.testimonial-card {
+    padding: 28px 20px;
+}
+}
+
+@media (prefers-reduced-motion:reduce) {
+
+*,
+*::before,
+*::after {
+    transition-duration: .01ms !important;
+    animation: none !important;
+}
+}
+
+
+
+
+

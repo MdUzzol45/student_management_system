@@ -1,0 +1,16 @@
+{% extends "panel/base.html" %}
+{% block body %}
+<h1 class="h3 mb-3">{% if obj %}Edit{% else %}Add{% endif %}: {{ label }}</h1>
+<form method="post" enctype="multipart/form-data" class="bg-white border rounded p-3" style="max-width:640px">
+  {% csrf_token %}{{ form.non_field_errors }}
+  {% for f in form %}
+  <div class="mb-3"><label class="fw-semibold d-block" for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}<div class="text-danger">{{ f.errors }}</div></div>
+  {% endfor %}
+  <button class="btn btn-primary">Save</button> <a class="btn btn-link" href="{% url 'panel_list' key %}">Cancel</a>
+</form>
+<script>
+document.querySelectorAll('form input, form select, form textarea').forEach(el => {
+  if (el.type !== 'hidden') el.classList.add(el.type === 'checkbox' ? 'form-check-input' : el.tagName === 'SELECT' ? 'form-select' : 'form-control');
+});
+</script>
+{% endblock %}

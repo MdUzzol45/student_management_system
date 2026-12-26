@@ -1,0 +1,7 @@
+{% extends "panel/base.html" %}
+{% block body %}
+<h1 class="h3">Delete “{{ obj }}”?</h1>
+<p>This cannot be undone.{% if key == 'students' %} The student’s results will be deleted too.{% endif %}</p>
+<form method="post">{% csrf_token %}<button class="btn btn-danger">Delete</button> <a class="btn btn-link"
+        href="{% url 'panel_list' key %}">Cancel</a></form>
+{% endblock %}

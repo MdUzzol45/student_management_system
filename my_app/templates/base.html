@@ -1,0 +1,303 @@
+{% load static %}
+
+<!doctype html>
+
+<html lang="en">
+
+
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Academic Departments | Ideal High School</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+        <div class="topbar py-2">
+
+            <div class="container d-flex flex-wrap justify-content-center justify-content-md-start gap-3 gap-md-4">
+                <a href="mailto:school@gmail.com"><i class="bi bi-envelope me-2"></i>school@gmail.com</a><a
+                    href="tel:+8801565642426"><i class="bi bi-telephone me-2"></i>+8801565642426</a>
+                   <a class="ms-auto" href="{% url 'login_html' %}">Login</a>
+                   <a href="{% url 'register_html' %}">Register</a>
+                   
+            </div>
+
+        </div>
+
+
+<nav class="navbar navbar-expand-lg main-nav sticky-top">
+    <div class="container">
+
+        <a class="navbar-brand d-flex align-items-center"
+           href="{% url 'index_html' %}">
+            <span class="brand-mark">
+                <i class="bi bi-mortarboard-fill"></i>
+            </span>
+            <span>Ideal <span class="text-info">High School</span></span>
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar">
+            <i class="bi bi-list text-white fs-2"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'index_html' %}">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'about_html' %}">About</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'teacher_html' %}">Teacher</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'student_html' %}">Student</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'result_html' %}">Result</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'academic_html' %}">Academic</a>
+                </li>
+
+                <li class="nav-item ms-lg-2">
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'logout' %}">Logout</a>
+                    {% else %}
+                        <a href="{% url 'login_html' %}">Login</a>
+                        <a href="{% url 'register_html' %}">Register</a>
+                    {% endif %}
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+    <!-- header end -->
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-success text-center">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+    <!-- Page Content -->
+    {% block content %}
+    {% endblock content %}
+
+    <!-- Footer -->
+    <footer class="footer pt-5 pb-3">
+        <div class="container">
+
+            <div class="row g-4 pb-4">
+
+                <div class="col-12 col-sm-6 col-lg-3 text-center">
+                    <h5><i class="fa-solid fa-graduation-cap me-2"></i>Ideal High School</h5>
+
+                    <p class="small mt-3">
+                        Established in 1985, Ideal High School is dedicated to nurturing knowledge,
+                        integrity, creativity, and responsible leadership.
+                    </p>
+
+                    <div class="footer-social d-flex justify-content-center gap-2 mt-3">
+                        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3 text-center">
+                    <h5>Academic Resources</h5>
+                    <ul class="list-unstyled small mt-3">
+                        <li><a href="{% url 'notices_html' %}">Notice Board</a></li>
+                        <li><a href="#">Academic Calendar</a></li>
+                        <li><a href="#">Online Admission</a></li>
+                        <li><a href="{% url 'result_html' %}">Examination Results</a></li>
+                        <li><a href="{% url 'academic_html' %}">Class Routine &amp; Syllabus</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3 text-center">
+                    <h5>Quick Portals</h5>
+                    <ul class="list-unstyled small mt-3">
+                        <li><a href="{% url 'student_html' %}">Student Portal</a></li>
+                        <li><a href="{% url 'teacher_html' %}">Teacher Portal</a></li>
+                        <li><a href="{% url 'login_html' %}">Parent Portal</a></li>
+                    </ul>
+
+                    <h6 class="text-white fw-bold mt-4">Office Hours</h6>
+                    <p class="small mb-1">Sunday – Thursday: 8:00 AM – 3:00 PM</p>
+                    <p class="small mb-0 office-closed">Closed Friday &amp; Saturday</p>
+                </div>
+
+                <div class="col-12 col-sm-6 col-lg-3 text-center">
+                    <h5>Get in Touch</h5>
+                    <ul class="list-unstyled small mt-3">
+                        <li class="mb-3"><i class="fa-solid fa-location-dot"></i> Dhanmondi 27, Dhaka</li>
+                        <li class="mb-3"><i class="fa-solid fa-phone"></i> +880 1700-000000</li>
+                        <li class="mb-3"><i class="fa-regular fa-envelope"></i> info@school.edu.bd</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom pt-3">
+                <div class="row align-items-center gy-3">
+
+                    <div class="col-12 col-md-6 text-center text-md-start">
+                        <small>© 2026 Ideal High School. All rights reserved.</small>
+                    </div>
+
+                    <div class="col-12 col-md-6 text-center text-md-end small">
+                        <a href="#" class="me-3">Privacy Policy</a>
+                        <a href="#" class="me-3">Terms of Service</a>
+                        <a href="#">Sitemap</a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="{% static 'js/main.js' %}"></script>
+    
+
+    {% block extra_js %}
+    {% endblock extra_js %}
+
+    <script>
+        (function () {
+            const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+            if (reduce || !("IntersectionObserver" in window)) return;
+
+            const mark = (el, cls, delay) => {
+                el.classList.add("reveal");
+                if (cls) el.classList.add(cls);
+                if (delay) el.style.setProperty("--d", delay + "s");
+            };
+
+            document.querySelectorAll("[data-anim]").forEach(el => mark(el, el.dataset.anim));
+
+            document.querySelectorAll(".section-heading, section .text-center.mb-5")
+                .forEach(el => mark(el));
+
+            document.querySelectorAll(".program-section .row > div, .teachers-section .row > div, #academic-programs .row > div, section.bg-white .row > div")
+                .forEach((col, i) => mark(col, "zoom", i * 0.12));
+
+            document.querySelectorAll(".notice-item")
+                .forEach((el, i) => mark(el, "from-left", i * 0.12));
+
+            document.querySelectorAll(".footer .row.g-4 > div")
+                .forEach((col, i) => mark(col, null, i * 0.1));
+
+            const io = new IntersectionObserver((entries, obs) => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) {
+                        e.target.classList.add("show");
+                        obs.unobserve(e.target);
+                    }
+                });
+            }, { threshold: .15 });
+
+            document.querySelectorAll(".reveal, .title-line").forEach(el => io.observe(el));
+        })();
+    </script>
+
+    <script>
+        (function () {
+            const carouselEl = document.getElementById("schoolCarousel");
+            const wrap = document.getElementById("heroText");
+
+            if (!carouselEl || !wrap) return;
+
+            const h1 = wrap.querySelector("h1");
+            const p = wrap.querySelector("p");
+
+            const slides = [
+                {
+                    title: 'Building A Better <span>Future Together</span>',
+                    text: 'We provide quality education and a friendly learning environment to help students achieve their dreams.'
+                },
+                {
+                    title: 'Learning With <span>Joy &amp; Activities</span>',
+                    text: 'Co-curricular activities, sports and cultural programs make every school day exciting.'
+                },
+                {
+                    title: 'Shaping Bright <span>Young Minds</span>',
+                    text: 'Our dedicated teachers guide every student to discover their talent and potential.'
+                },
+                {
+                    title: 'A Modern <span>Learning Campus</span>',
+                    text: 'A safe, clean and well-equipped campus designed for focused and happy learning.'
+                },
+                {
+                    title: 'Growing As <span>Responsible Citizens</span>',
+                    text: 'We nurture honesty, creativity and leadership to build a better tomorrow.'
+                }
+            ];
+
+            let timer;
+
+            carouselEl.addEventListener("slide.bs.carousel", function (e) {
+                const data = slides[e.to];
+                if (!data) return;
+
+                const dir = e.direction === "left" ? 1 : -1;
+                wrap.style.setProperty("--dir", dir);
+
+                clearTimeout(timer);
+
+                [h1, p].forEach(el => {
+                    el.classList.remove("is-in");
+                    el.classList.add("is-out");
+                });
+
+                timer = setTimeout(function () {
+                    h1.innerHTML = data.title;
+                    p.textContent = data.text;
+
+                    [h1, p].forEach(el => {
+                        el.classList.remove("is-out");
+                        void el.offsetWidth;
+                        el.classList.add("is-in");
+                    });
+                }, 450);
+            });
+        })();
+    </script>
+
+</body>
+
+</html>

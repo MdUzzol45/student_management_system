@@ -1,0 +1,9 @@
+{% extends "panel/base.html" %}
+{% block body %}
+<h1 class="h3 mb-3">Welcome, {{ user.first_name|default:user.username }}</h1>
+<div class="list-group" style="max-width:520px">
+  {% for k, name, total in cards %}
+  <a class="list-group-item list-group-item-action d-flex justify-content-between" href="{% url 'panel_list' k %}">{{ name }}<strong>{{ total }}</strong></a>
+  {% endfor %}
+</div>
+{% endblock %}

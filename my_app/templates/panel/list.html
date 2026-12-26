@@ -1,0 +1,25 @@
+{% extends "panel/base.html" %}
+{% block body %}
+<div class="d-flex justify-content-between mb-3">
+  <h1 class="h3">{{ label }}</h1>
+  <a class="btn btn-primary" href="{% url 'panel_add' key %}">Add new</a>
+</div>
+{% if searchable %}<form class="d-flex gap-2 mb-3"><input class="form-control" name="q" value="{{ q }}" placeholder="Search"><button class="btn btn-outline-secondary">Search</button></form>{% endif %}
+<div class="table-responsive bg-white border rounded">
+<table class="table table-hover align-middle mb-0">
+  <thead><tr>{% for h in headers %}<th>{{ h }}</th>{% endfor %}<th></th></tr></thead>
+  <tbody>
+  {% for pk, values in rows %}
+    <tr>{% for v in values %}<td>{{ v|default_if_none:"-" }}</td>{% endfor %}
+      <td class="text-end text-nowrap"><a class="btn btn-sm btn-outline-secondary" href="{% url 'panel_edit' key pk %}">Edit</a>
+      <a class="btn btn-sm btn-outline-danger" href="{% url 'panel_delete' key pk %}">Delete</a></td></tr>
+  {% empty %}<tr><td colspan="9">Nothing here yet. Use “Add new”.</td></tr>{% endfor %}
+  </tbody>
+</table>
+</div>
+<div class="mt-3 d-flex gap-3">
+  {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}&q={{ q|urlencode }}">Previous</a>{% endif %}
+  <span>Page {{ page.number }} of {{ page.paginator.num_pages }}</span>
+  {% if page.has_next %}<a href="?page={{ page.next_page_number }}&q={{ q|urlencode }}">Next</a>{% endif %}
+</div>
+{% endblock %}

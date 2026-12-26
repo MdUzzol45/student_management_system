@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>School office</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+ :root{--board:#163f35;--chalk:#f4f7f5;--mark:#f2c14e}
+ body{font-family:'Source Sans 3',sans-serif;background:var(--chalk)}
+ aside{background:var(--board)}
+ aside a{color:#dce9e4;text-decoration:none;padding:.4rem .75rem;border-left:3px solid transparent}
+ aside a.on,aside a:hover{color:#fff;border-color:var(--mark);background:#ffffff14}
+ .btn-primary{--bs-btn-bg:var(--board);--bs-btn-border-color:var(--board);--bs-btn-hover-bg:#0f2e26;--bs-btn-active-bg:#0f2e26}
+ @media(min-width:768px){aside{width:220px;min-height:100vh}}
+</style>
+</head>
+<body class="d-md-flex">
+<aside class="p-3 flex-shrink-0">
+  <a class="d-block fw-bold fs-4 mb-2" href="{% url 'panel_home' %}">School office</a>
+  <nav class="d-flex flex-wrap flex-md-column">
+    {% for k, name in nav %}<a href="{% url 'panel_list' k %}" {% if k == key %}class="on"{% endif %}>{{ name }}</a>{% endfor %}
+    <a href="{% url 'index_html' %}">View website</a>
+    <a href="{% url 'logout' %}">Log out</a>
+  </nav>
+</aside>
+<main class="flex-grow-1 p-3 p-md-4" style="min-width:0">
+  {% for m in messages %}<div class="alert {% if m.tags == 'error' %}alert-danger{% else %}alert-success{% endif %}">{{ m }}</div>{% endfor %}
+  {% block body %}{% endblock %}
+</main>
+</body>
+</html>
